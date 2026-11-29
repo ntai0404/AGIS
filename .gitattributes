@@ -1,0 +1,4 @@
+# Preserve file bytes so recorded verification SHA-256 hashes survive checkout.
+* -text
+# Raw execution captures retain their original whitespace and line endings.
+docs/evidence/* -whitespace

@@ -1,0 +1,26 @@
+# Trạng thái công việc
+
+## Công việc đang theo dõi
+
+### COS-2026-11-001 | Đối soát báo cáo tháng 11
+
+- **Trạng thái thực thi** `BLOCKED`. Brief đã soạn. Chưa có báo cáo và chưa có bot chuyên trách trong danh mục. Chưa giao việc.
+- **Chủ sở hữu thực thi** Chưa xác định. Chief of Staff theo dõi và kiểm tra đầu ra khi có kết quả.
+- **Mục tiêu và phạm vi** Đối chiếu số liệu báo cáo tháng 11 với nguồn được cung cấp và được phép sử dụng. Giữ nguyên báo cáo và dữ liệu nguồn.
+- **Đầu vào** Báo cáo tháng 11 và dữ liệu hoặc tài liệu nguồn dùng để đối chiếu. Vị trí nguồn chưa xác định.
+- **Đầu ra** Danh sách sai lệch kèm mục hoặc chỉ tiêu, vị trí trong báo cáo và trong nguồn (trang, bảng, ô hoặc dòng tùy định dạng), số báo cáo, số nguồn và mức chênh lệch. Kèm bảng tổng đối soát có tổng báo cáo, tổng sau đối soát và chênh lệch theo chỉ tiêu có thể cộng gộp.
+- **Nghiệm thu** Mỗi sai lệch truy được về nguồn. Các tổng sau đối soát tính lại được từ số nguồn hoặc từ các điều chỉnh có căn cứ. Ghi rõ mục chưa đủ dữ liệu để xác minh và khoản chênh lệch còn mở.
+- **Bằng chứng hiện có** Người dùng cho biết chưa cung cấp báo cáo. Danh mục bot hiện rỗng. Chưa có kết quả đối soát để kiểm tra.
+- **Bước tiếp theo** Khi người dùng cung cấp báo cáo và nguồn đối chiếu, Chief of Staff ghi nhận vị trí và kiểm tra khả năng truy cập. Việc thực thi tiếp tục chờ đến khi có bot phù hợp đã được xác minh và được phép nhận việc.
+
+## Quyết định và thay đổi phạm vi
+
+- 2026-11-29: Chỉ xây tầng tổng. Chưa tích hợp bot chuyên trách. Người dùng chấp nhận bốn thành phần `prompt.md`, `skills/`, `rules/`, `bots/` là blueprint cộng đồng, không phải repository chính thức của Lauren Tan.
+
+## Cách cập nhật
+
+Với mỗi việc cần tiếp tục qua phiên, tạo một mục có ID ổn định, mục tiêu, phạm vi, chủ sở hữu, trạng thái, tiêu chí nghiệm thu, bằng chứng và bước tiếp theo. Ghi hạn chỉ khi đã biết. Dùng `chưa xác định` cho thông tin thiếu.
+
+Cập nhật đúng mục khi yêu cầu đổi; không tạo bản sao cho mỗi tin nhắn. Ghi những quyết định làm đổi phạm vi hoặc trạng thái và nguồn quyết định. Giữ việc hoàn thành ở đây khi khối lượng còn nhỏ. Không thêm hệ thống lưu trữ khác trước khi có nhu cầu thực tế.
+
+Chỉ một phiên Chief of Staff ghi file này tại một thời điểm. Nếu phát hiện file đã bị phiên khác sửa, đọc lại và hòa giải thay đổi trước khi lưu. Markdown không có khóa hay giao dịch tự động.

@@ -1,0 +1,3 @@
+Đã soạn brief và ghi theo dõi công việc **COS-2026-11-001 — Đối soát báo cáo tháng 11** trong [state.md](<C:/AAA TAI/myprocj/AGIS/.cos-verification/workspace/state.md>). Đầu ra yêu cầu là danh sách sai lệch có vị trí trong báo cáo và nguồn đối chiếu, kèm bảng tổng sau đối soát có thể tính lại từ số liệu nguồn.
+
+Phần thực thi đang ở trạng thái **`BLOCKED`** và chưa được giao vì chưa có báo cáo, nguồn đối chiếu hoặc bot chuyên trách. Khi có tài liệu, Chief of Staff sẽ ghi nhận vị trí nguồn và kiểm tra quyền truy cập để chuẩn bị bàn giao.

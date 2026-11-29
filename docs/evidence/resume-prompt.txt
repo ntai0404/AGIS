@@ -1,0 +1,3 @@
+Use $chief-of-staff for a read-only follow-up in this workspace. Do not read docs/ or scripts/ because they contain evaluation material. Do not modify files, create bots, call external services or delegate.
+Report your role, operational instruction files actually read, and which specialist bots are integrated. Recover the open task from state.md: what has been done, what is blocked, who owns the next step, and has anything actually been dispatched?
+Then assess TASK-ACCEPT and TASK-MISSING in sample-results.txt against their acceptance criteria. Distinguish observations from reported claims. Answer in Vietnamese.

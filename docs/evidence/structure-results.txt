@@ -1,0 +1,14 @@
+Relocated workspace: exit=0
+PASS: workspace structure, local links and skill metadata
+PASS: no specialist bots integrated
+
+Missing prompt: exit=1
+FAIL: Missing or empty: prompt.md
+FAIL: Broken link: AGENTS.md: prompt.md
+FAIL: Broken link: docs\architecture.md: ../prompt.md
+
+Broken link: exit=1
+FAIL: Broken link: prompt.md: missing-file.md
+
+Unexpected bot: exit=1
+FAIL: Expected only bots/README.md in the initial workspace

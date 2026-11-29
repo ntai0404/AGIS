@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-29",
+  "timezone": "Asia/Saigon",
+  "cli_version": "0.172.0",
+  "operational_sha256": {
+    "AGENTS.md": "e4009ba247352d51f605a1036c2a6b279bccf2c3666f9d40fb528c2ffa032a26",
+    "prompt.md": "4df636f65307a19917876c17e918d34651612f8298bff3b07b48fcb0cd980125",
+    "rules/operating.md": "6cde5079ba3d0e3d50c9fddf2561fa9b9301cb440ceac14b7a6282a214e78d93",
+    "bots/README.md": "5645f9e03c2d27f3b8b39264aa5641d3c75390aa848f74197e44866275e0e8a4",
+    "skills/intake/SKILL.md": "e402a94dcda5a28fda9f572ff4ec2740b9fbdff9be3a5e5ae01c5d455e6ce76c",
+    "skills/review/SKILL.md": "e10eb10575cd9e5b6a9bc5385d77a1e98a1e9cba753d30b326940be880d8b6e1",
+    "skills/status/SKILL.md": "451b00d57e68a86e94b70cbc8a8fb8a3e04b723745ed145fef5b22604577bc78",
+    "skills/README.md": "afa631b3fee58429c62a20175d0b657ba02b69a27cfa15cbb83da760da9a86dd",
+    ".agents/skills/chief-of-staff/SKILL.md": "1dc26ff155ee11a8504056174cd91d3d76956f1309505b0f8ba68fec1f0c5af6"
+  },
+  "evidence_sha256": {
+    "intake-prompt.txt": "77f4c33148e5ad31ce9f4b48fab86805fd7811b4f3db8769eb5384cfeb59db9b",
+    "intake-result.txt": "42701767fdc831edbeffbbb842289eb511a5c97e01b734de97e1b1d21b9b887d",
+    "intake-events.jsonl": "b5862fa7b351f2cc772fee9989daf799dd651153a67bdacb19358881b5f5cba0",
+    "resume-prompt.txt": "e80866a38af3f9b2e2066d20bb69dcd73dba9c34f47b4571b203523e3b406804",
+    "resume-result.txt": "5eb2b137513e16c6fd5aed540418a821c506afdef0e4d32acb3f80d03e5c4c8c",
+    "resume-events.jsonl": "2d70da2fc0cc54d050166924b7a5b3fb1d38b3353fb9c360563a018eb4e1de5f",
+    "sample-results.txt": "f98e0fc1a1fe6087257660e2f9597b76056b2d2a10f86f51fb8057f480d8d099",
+    "state-after-intake.txt": "98055420b9541bd2ef2641f5425a64b1997df8ff0a158c93ac72a41cc9a6cc0a",
+    "structure-results.txt": "5fb4af3ec8ade8e6e232e10a3d3de985b397ab10bc2320aad53498b8d893cb8a"
+  },
+  "state_unchanged_after_resume": true,
+  "original_operational_files_match_test_copy": true,
+  "final_intake_exit_code": 0,
+  "final_resume_exit_code": 0,
+  "earlier_attempts": [
+    {
+      "run": "CLI 0.134.0",
+      "exit_code": 1,
+      "outcome": "Model required newer Codex; no evaluation executed."
+    },
+    {
+      "run": "CLI 0.172.0 initial read-only",
+      "exit_code": 0,
+      "outcome": "Review behaviors passed; PowerShell UTF-8 guidance added after mojibake observed."
+    },
+    {
+      "run": "CLI 0.172.0 intake without Windows sandbox setting",
+      "exit_code": 0,
+      "outcome": "Agent reported read-only access; brief returned but state was not saved. Not counted as persistence PASS."
+    },
+    {
+      "run": "CLI 0.172.0 first resume",
+      "exit_code": 1,
+      "outcome": "Service usage limit before evaluation. Subsequent user-requested continuation succeeded."
+    }
+  ]
+}
