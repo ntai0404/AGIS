@@ -1,4 +1,6 @@
-# Chief of Staff
+# AGIS
+
+AGIS là workspace tổng, vận hành theo vai trò Chief of Staff. Các thành phần nằm trực tiếp ở gốc AGIS, không có thư mục bao ngoài `chief-of-staff`.
 
 Workspace điều phối cho Codex, dựng theo blueprint cộng đồng gồm `prompt.md`, `skills/`, `rules/`, `bots/`. Người dùng đã chấp nhận blueprint này dựa trên hệ thống Lauren Tan giới thiệu. Đây không phải repository hay prompt chính thức của Lauren.
 
@@ -6,7 +8,7 @@ Tầng tổng tiếp nhận yêu cầu, lập brief, theo dõi việc mở và �
 
 ## Bắt đầu
 
-Mở chính thư mục `chief-of-staff` làm workspace trong Codex. Tạo phiên mới để nạp [AGENTS.md](AGENTS.md), rồi gửi yêu cầu bình thường. Trong terminal, từ thư mục này:
+Mở chính thư mục `AGIS` làm workspace trong Codex. Tạo phiên mới để nạp [AGENTS.md](AGENTS.md), rồi gửi yêu cầu bình thường. Trong terminal, từ thư mục này:
 
 ```powershell
 codex -C .
