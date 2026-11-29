@@ -23,6 +23,7 @@ Core không phụ thuộc lệnh slash, model, connector hoặc skill cài toàn
 ## Tài liệu
 
 - [Kiến trúc và trách nhiệm](docs/architecture.md).
+- [Khảo sát năm bot chức năng](docs/bot-survey/report.md).
 - [Nguồn đã đối chiếu và phần chuyển thể](docs/sources.md).
 - [Cách vận hành và tiếp tục qua phiên](docs/operations.md).
 - [Kịch bản kiểm chứng](docs/verification.md).

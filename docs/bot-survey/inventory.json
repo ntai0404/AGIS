@@ -1,0 +1,1319 @@
+{
+  "date": "2026-11-29",
+  "scope": "static source inspection only; no repository code imported or executed",
+  "repositories": [
+    {
+      "repository": "messenger-agent",
+      "url": "https://github.com/ntai0404/messenger-agent.git",
+      "revision": "34ad616ef3deaac5e0cc2c48929541d830e65831",
+      "branch": "master",
+      "status": "",
+      "tracked_file_count": 41,
+      "skills": [
+        {
+          "path": ".agents/skills/messenger-checkin/SKILL.md",
+          "name": "messenger-checkin"
+        },
+        {
+          "path": ".agents/skills/messenger-support-draft/SKILL.md",
+          "name": "messenger-support-draft"
+        },
+        {
+          "path": ".agents/skills/verify-evidence/SKILL.md",
+          "name": "verify-evidence"
+        }
+      ],
+      "tracked_context": [],
+      "files": [
+        {
+          "path": ".agents/playbooks/checkin.md",
+          "sha256": "5be75ff62aa50eb7bdad6e76d90ebbc9f7ee195486550fe654d1fb0066133e7a"
+        },
+        {
+          "path": ".agents/playbooks/context-compaction.md",
+          "sha256": "250de6c9922e0a2a322e20f4a505f26f06af1086133e88adb09446a3ef36392c"
+        },
+        {
+          "path": ".agents/playbooks/investigation.md",
+          "sha256": "4d077cafcb0dc7bc38f851111e47a260db6aef443434d3403b8902b55fb043ec"
+        },
+        {
+          "path": ".agents/playbooks/onboarding.md",
+          "sha256": "1ed73162e6418090f0cea2bc8a5d1b6dbed06089318bc8cb0fc2d6b7c5abfcd0"
+        },
+        {
+          "path": ".agents/playbooks/pause-safely.md",
+          "sha256": "3311479e57f70f1899391cb73e30efc466d32c9459cfe9235429fc549e7dfe83"
+        },
+        {
+          "path": ".agents/playbooks/session-pickup.md",
+          "sha256": "f600db7cc4febd40b9e79f154473b2df0f5fc113ff7ad23340af839642e6aa21"
+        },
+        {
+          "path": ".agents/playbooks/verify-and-evidence.md",
+          "sha256": "4e477b5a31652cfb34ab275774071c039d9d4da5b2fb925335fc42c9bbb2e600"
+        },
+        {
+          "path": ".agents/skills/messenger-checkin/SKILL.md",
+          "sha256": "3080ae462f35f45102ad3e0131751f8acdc520b9e38af739b0a0cf938068fd82"
+        },
+        {
+          "path": ".agents/skills/messenger-support-draft/SKILL.md",
+          "sha256": "28f2154cf030520692098391a5749bfe48c5cafcfdd41a213a09e10d082e0f87"
+        },
+        {
+          "path": ".agents/skills/verify-evidence/SKILL.md",
+          "sha256": "35b7d0fe5cb388f4420b9575aa2c8c178fc47087f08ada7be983609130b34ea0"
+        },
+        {
+          "path": ".env.example",
+          "sha256": "a6a4303159913ffad9f22d62fe354b74c305fc178a9f0ae5e58103eb9ad723e5"
+        },
+        {
+          "path": ".gitignore",
+          "sha256": "034285b4dcca3c8f8a7eddf3f2cd446ccc929fc7971ddfacccb059b1da858250"
+        },
+        {
+          "path": "AGENTS.md",
+          "sha256": "a79d941f97bd4c9a195ef8cf74535eaf66eec6ac619eb8653c774e860933e138"
+        },
+        {
+          "path": "README.md",
+          "sha256": "21ca69245978c83aad3c7e8479ee518f560ff7bd5c0162660c5de51a40c64ae0"
+        },
+        {
+          "path": "docs/SPECIFIC_AGENT_TEMPLATE.md",
+          "sha256": "e8766afb6cff83e3fd447f5a5a42ae8ee1846bc3a163231f2825c0cff9ab6e5f"
+        },
+        {
+          "path": "docs/WORKSPACE_STRUCTURE.md",
+          "sha256": "09c7bb771ac8851296924c551f6ce5b6d8012debd8a56a4fab3c5c20f70925d4"
+        },
+        {
+          "path": "mcp/README.md",
+          "sha256": "6076e5dcf670d5de071e553309eb511be5fe206546d4a3e5c3187f6365121c99"
+        },
+        {
+          "path": "mcp/messenger_web_mcp.py",
+          "sha256": "dddb7cc806c17762a33057ef99ac70f9d34119864d16f43df2e7df850b1e832f"
+        },
+        {
+          "path": "requirements-messenger.txt",
+          "sha256": "f897e88de19266bb53eff510a3c3b173ab0f3797e2b3c1fe06f5b9653ce496ce"
+        },
+        {
+          "path": "run_server.py",
+          "sha256": "76e3b4417dbee33cf021ebfa638d4f430078909ebbfd534ffa6366e99332ba2f"
+        },
+        {
+          "path": "setup.py",
+          "sha256": "21ca5448196a7e7cf900782c605bdaa5695cf1f48310f34b50e01f532f091ae8"
+        },
+        {
+          "path": "tests/test_messenger_api.py",
+          "sha256": "f7aa2c3b1aa7cc0dc5a6d84cfa073ebb377fdbcc50c36cb0768c95502b40aade"
+        },
+        {
+          "path": "tests/test_workspace_contract.py",
+          "sha256": "a9ecb9a4647ef0a0b44701f11ba3291b939ce3855594ed0348bcd47c576b57a3"
+        },
+        {
+          "path": "tools/README.md",
+          "sha256": "4a0ded77f676c6ce5a6c7c88a4bcf417fc90be8456f94c2e54874da232990ad8"
+        },
+        {
+          "path": "tools/api_server.py",
+          "sha256": "db8fcea3ba9dca8df16189b00c27169e0c97ab3538f7c27987deb897ec22a1b6"
+        },
+        {
+          "path": "tools/cdp_bridge.py",
+          "sha256": "bbddfae0a69f248f33b321daa38b0a54af6b0f05ca18741d6a609f384cc2ba6f"
+        },
+        {
+          "path": "tools/cli/audit_today.py",
+          "sha256": "691fc83aa9bd29bacf003295b2f64d1e10c91ca604a054b5c7a14d7e23e68e7b"
+        },
+        {
+          "path": "tools/cli/get_messages.py",
+          "sha256": "a01bc4c339d2530840cc53f101cc1b0e189d301ae3f1b2693b3513d54f41e40e"
+        },
+        {
+          "path": "tools/cli/list_threads.py",
+          "sha256": "f5cbaab9a2b24bc1dfb10bb6f690b6a969af9cc34b0a86c66883051c70aa99c1"
+        },
+        {
+          "path": "tools/cli/send_message.py",
+          "sha256": "44a86e44899cff2514281ebc4c60cfb99863f873ff7a406dcf4de358ea4be405"
+        },
+        {
+          "path": "tools/config.py",
+          "sha256": "0fc315e0022cbd9f3f24160ef508a521c3e3eb0b436ab7d8f419e8338492ae81"
+        },
+        {
+          "path": "tools/ephemeral_browser.py",
+          "sha256": "957bdaf8d02585711427609e446d40e0c956977db16c664f35628de651fb959b"
+        },
+        {
+          "path": "tools/event_bus.py",
+          "sha256": "709b1d5234e62cedc50bca0ad12b865c8d68baee8805546459dd11360d3d1fce"
+        },
+        {
+          "path": "tools/gateway_bridge.py",
+          "sha256": "d56dcd18877843afb47d91217020ff14195ce11a22ca955e13faf4575c171ce5"
+        },
+        {
+          "path": "tools/graphql_client.py",
+          "sha256": "1267bf152fbd81d5da43d166d8f288cb34f8e493b061d6af881cb9afc083e743"
+        },
+        {
+          "path": "tools/hybrid_service.py",
+          "sha256": "074663ed2a9da654b32709a9a531f59d31a91c5b2a1447a57e45ab4c59300973"
+        },
+        {
+          "path": "tools/legacy/MANIFEST.md",
+          "sha256": "0142f6248d13189a77bd73ed66e9d071785515f05bf7690483053713d9cf3b6c"
+        },
+        {
+          "path": "tools/ls_mps_engine.py",
+          "sha256": "513fd61d1d334a9e1c2a2e7bcff9b32674557289fb02c55fb80dc87a3e459dcd"
+        },
+        {
+          "path": "tools/messenger_historical_engine.py",
+          "sha256": "c947c93dbb57f60b8fa2361eb9b300b8b41a43d309877013f82477cd33ef4786"
+        },
+        {
+          "path": "tools/models.py",
+          "sha256": "cfeb8c42cc997e064f4882f5feb124b6c29db34fb4fa8104842ce7029d372b36"
+        },
+        {
+          "path": "tools/standalone_vault_decrypter.py",
+          "sha256": "e0a7ee986b84bf9c8fd531e958503c0ca7a4b58c000da92eeb3a0174bb0199d9"
+        }
+      ]
+    },
+    {
+      "repository": "mis.oanhcuongdo-intergartion",
+      "url": "https://github.com/ntai0404/mis.oanhcuongdo-intergartion.git",
+      "revision": "fbc6f80d519e8f30b18331fd3545a06e7deb25f3",
+      "branch": "main",
+      "status": "",
+      "tracked_file_count": 40,
+      "skills": [
+        {
+          "path": ".agents/skills/mis-account-collector/SKILL.md",
+          "name": "mis-account-collector"
+        },
+        {
+          "path": ".agents/skills/mis-project-ops/SKILL.md",
+          "name": "mis-project-ops"
+        },
+        {
+          "path": ".agents/skills/verify-evidence/SKILL.md",
+          "name": "verify-evidence"
+        }
+      ],
+      "tracked_context": [],
+      "files": [
+        {
+          "path": ".agents/playbooks/checkin.md",
+          "sha256": "10da4a552af65c383d5ac049306cc67d75f738fbdd7a980e2ffea9fd14335083"
+        },
+        {
+          "path": ".agents/playbooks/collect-account-data.md",
+          "sha256": "20deded5548c0786320ee86dc5aea576ac959b474f86cf247c49a92dbbe9945b"
+        },
+        {
+          "path": ".agents/playbooks/investigation.md",
+          "sha256": "deda42b84bb0286870a5437d905f2644920705bb04b06d05e157224334538f13"
+        },
+        {
+          "path": ".agents/playbooks/onboarding-auth.md",
+          "sha256": "e7e9a13bc5c6fd2af107fd314b41b2322853c1ed2360449f4508d3c278f2460d"
+        },
+        {
+          "path": ".agents/playbooks/pause-safely.md",
+          "sha256": "83cca7b81e8cbe4ca6cd0b652d618b449f44c31f475063f1b6d2d7fc7eb778f8"
+        },
+        {
+          "path": ".agents/playbooks/session-pickup.md",
+          "sha256": "eadc16273e152bcb1c2beeb550a76fb1eaf2dd50be1c18c3d85ed7f5c3b08589"
+        },
+        {
+          "path": ".agents/playbooks/verify-and-evidence.md",
+          "sha256": "f42b8eec48cee183d70c68759f3960f91cdefc4642c6bd3308b03ee61d95424d"
+        },
+        {
+          "path": ".agents/skills/mis-account-collector/SKILL.md",
+          "sha256": "03573d8d48e47b515a03572169223f8420112d376d18c406dd656f7c7a35b798"
+        },
+        {
+          "path": ".agents/skills/mis-project-ops/SKILL.md",
+          "sha256": "f7b531a116a5d4521280f696c23793ec7fc94dfdf0054e8ad2c033c3ac9251bd"
+        },
+        {
+          "path": ".agents/skills/verify-evidence/SKILL.md",
+          "sha256": "4fa7edd6c34e0e9ae73ca66467cf1117eeaddb4909f752078ad24a1dd3cb57cd"
+        },
+        {
+          "path": ".env.example",
+          "sha256": "a8ec2b99fa06536c7d0bfd2699ee9ef91e7d51ea4587f1e2bd39b6bfe4aff116"
+        },
+        {
+          "path": ".gitignore",
+          "sha256": "e3e707e112ba0aadb973f3fa85205cf9efa2c8d39e4bd114d13c6b974705b888"
+        },
+        {
+          "path": "AGENTS.md",
+          "sha256": "e0e5cee9205d15697653721e9e54a8c80a814a2cd52957d2da74f470ec273a3b"
+        },
+        {
+          "path": "README.md",
+          "sha256": "8e624694b7184f3f56f35a24255ae908da14d1687ece5a80d218329e62aa64c3"
+        },
+        {
+          "path": "docs/MIS-API-REFERENCE.md",
+          "sha256": "64972a74dd07fbc5c0c1120bff9974dba1948dd2f44414a5b32620389d580931"
+        },
+        {
+          "path": "docs/MIS-DATA-CAPABILITY-MAP.md",
+          "sha256": "aca8386f9c0086445844fac5bb3680a531224c072e6ff926d1ec959b3fe534c5"
+        },
+        {
+          "path": "docs/MIS-UI-AND-MCP-BLUEPRINT.md",
+          "sha256": "e9fe8d3db41598fa9a256a5c6c57cce70224fff414c11d1958a1a90f914a254a"
+        },
+        {
+          "path": "docs/SPECIFIC_AGENT_TEMPLATE.md",
+          "sha256": "683cebf4ec3384ae0d36ff972fb64c69dff130c3eece93acdd1e5af1ba1595ae"
+        },
+        {
+          "path": "docs/WORKSPACE_STRUCTURE.md",
+          "sha256": "4651dad3927dbd5c4402d15883bef400bbc81eaf9ca9dcf6b3a31a3f5464b6ec"
+        },
+        {
+          "path": "package.json",
+          "sha256": "067c396bc50a161b0369fec71084337046487975f896984fc85cd7db486dd4ce"
+        },
+        {
+          "path": "scripts/README.md",
+          "sha256": "8c25a4e17a5ba7c153e06c603d51e5a063467441fe2e4da86382be329c655bbc"
+        },
+        {
+          "path": "scripts/analyze-openapi.mjs",
+          "sha256": "a53d4becae04e80f287c45f2e29a2f4116c47529895c00b35ad4ded37ffb0059"
+        },
+        {
+          "path": "scripts/audit-data-access.mjs",
+          "sha256": "36ddc8014f35841271a371307644104ff83c16b68e568900c2389580d9f65256"
+        },
+        {
+          "path": "scripts/build-docs.mjs",
+          "sha256": "83747cb4716b72d5cb9d66789565be0e38265683e8fb25a41dc1e8f14f810a89"
+        },
+        {
+          "path": "scripts/legacy/MANIFEST.md",
+          "sha256": "aa3c0b8868e24c3655728090d979cd89a0b836bd2faf6bc1dea36a9171e70052"
+        },
+        {
+          "path": "setup.mjs",
+          "sha256": "3b72a133b67bea00e5f980ba7a8fc8cbe515c34377b24181e1c700079535ea69"
+        },
+        {
+          "path": "src/auth-manager.mjs",
+          "sha256": "c50743c7adab39f9019ec84ffa62ff9c488f0639c103c3d664c476ceb98c3743"
+        },
+        {
+          "path": "src/cdp-auth.mjs",
+          "sha256": "55a2d00e99a0f282b1cc6083cf891d11291e70eadb843ae3133254f75459f819"
+        },
+        {
+          "path": "src/client.mjs",
+          "sha256": "c47e5de755923823b13b3194686dd6fe587407ce6f989928c12eaf7586552824"
+        },
+        {
+          "path": "src/collector.mjs",
+          "sha256": "c4de195e86bfe9b1f026b1b5a5aacb1420eb969c59c651d355b53503936ecd09"
+        },
+        {
+          "path": "src/config.mjs",
+          "sha256": "1afe611d51638e2414a9826b075a1b40885f2961c4f64d31aa1a91ff4b87fe90"
+        },
+        {
+          "path": "src/data-access.mjs",
+          "sha256": "6d0b9f5253054ef11232627ce3cbe3caab1d63849dae9dee34f5c98334552782"
+        },
+        {
+          "path": "src/mcp-server.mjs",
+          "sha256": "d86cc2ee861c1e7bc502c8adabff1ca973dbb77a504796b86c8d63e0c5ec0bb5"
+        },
+        {
+          "path": "src/onboarding.mjs",
+          "sha256": "40d25418967e901b7abedbfd7a5096cf2ed025fed6a49e9dfd507c08df3b91f1"
+        },
+        {
+          "path": "src/tools.mjs",
+          "sha256": "409ecf965dc7e9a0e0f39cc5b249097c14dbcdfe6453e9f1ffd6258fe0ab2561"
+        },
+        {
+          "path": "tests/auth-session.test.mjs",
+          "sha256": "040928a3f0ba62d9726181fcf9a94210599a9d5cc25821704c5a6d546567c445"
+        },
+        {
+          "path": "tests/live-readonly.test.mjs",
+          "sha256": "983b5c338921fd18412967099d2adf4a40c4352441359af8c751e6cb44e9beb0"
+        },
+        {
+          "path": "tests/mcp.test.mjs",
+          "sha256": "a6e259fec11c68c1f4e4d4736c070ea13499a30f01100a867bb15e9a580fdbd0"
+        },
+        {
+          "path": "tests/onboarding.test.mjs",
+          "sha256": "74c3334a3b8fbc45f0307c492f583f69f503705a7f6ee56fae0e26f2e2bbd475"
+        },
+        {
+          "path": "tests/workspace-contract.test.mjs",
+          "sha256": "95192f8a967cddc43f52c8cba05a5b0e7199e0953cb58bac520c787e657240a0"
+        }
+      ]
+    },
+    {
+      "repository": "notion-agent",
+      "url": "https://github.com/ntai0404/notion-agent.git",
+      "revision": "5707a3b11658ece841b4e71df5661aef1fe7ec32",
+      "branch": "main",
+      "status": "",
+      "tracked_file_count": 66,
+      "skills": [
+        {
+          "path": ".agents/skills/verify-evidence/SKILL.md",
+          "name": "verify-evidence"
+        }
+      ],
+      "tracked_context": [],
+      "files": [
+        {
+          "path": ".agents/playbooks/checkin.md",
+          "sha256": "6577b8fbc8fb3288533bf937225b81b170906e7ef7f88d5e7fc5aa76aa988239"
+        },
+        {
+          "path": ".agents/playbooks/edit-notion.md",
+          "sha256": "3931009a4ee835830cb7d686e98d2e8cb903a3ca817105bde87c21d26375e8b3"
+        },
+        {
+          "path": ".agents/playbooks/onboarding.md",
+          "sha256": "bf89f4e7b537f80491b5f1372bd6e25347eef38cec01f4017cebc9149bc27b33"
+        },
+        {
+          "path": ".agents/playbooks/session-pickup.md",
+          "sha256": "c0fa12dd79001932e0d52b3ef89830572b9ee1041bcac26fbf2e3a96a05a7941"
+        },
+        {
+          "path": ".agents/skills/verify-evidence/SKILL.md",
+          "sha256": "57fbce798cafe9957e200879134f27ba3348743c3d39c1a8cde8a08f5460df96"
+        },
+        {
+          "path": ".env.example",
+          "sha256": "eff13bab97758d36cb0b14840809febc92bc3bbb347b2529db7bb0f7c460d916"
+        },
+        {
+          "path": ".gitignore",
+          "sha256": "27882ba936788214d4d80a2e99c861033420dacc375b9f8a674cf00c38954675"
+        },
+        {
+          "path": "AGENTS.md",
+          "sha256": "cf51fdcc429fc70695c18a9f185737c40a084a2f17a9a110a642cdaa7d219ad9"
+        },
+        {
+          "path": "README.md",
+          "sha256": "440ffdb289dcd82dbf1ccb719b072a42281bcbe6e7c3a7d4aac1b513c06a1fa8"
+        },
+        {
+          "path": "app/__init__.py",
+          "sha256": "d4f878da5f5b077f347f483f27a00b9d5085dde6d501c5e86ff52bfac2b70ffe"
+        },
+        {
+          "path": "app/api/__init__.py",
+          "sha256": "a8f0cf7464b6a66e18395c73d87db46a8e10a160fc1698a8ea76043f57fb9336"
+        },
+        {
+          "path": "app/api/dependencies.py",
+          "sha256": "8cdb5d27fa42e1e29be81bd9c12a429220bdeb176484a40f0988d794056a24c8"
+        },
+        {
+          "path": "app/api/routes/__init__.py",
+          "sha256": "52a1a9d7f372db2ec3450485ead663181a703401119c764eea838add4f27df8a"
+        },
+        {
+          "path": "app/api/routes/health.py",
+          "sha256": "6128dd3161ef92bfd3d658da582ad058ec812ebdc5c07b50cf21ccfb3eb16d84"
+        },
+        {
+          "path": "app/api/routes/notion.py",
+          "sha256": "811611c894afaab18401d17ed299edc4f7285598fb2c4feddbee786edb5dc41a"
+        },
+        {
+          "path": "app/api/routes/timesheet.py",
+          "sha256": "8048ff68d1554cd89faaaeb46ef3a53b9c51a507034d995ab41ddcb8b4dec96a"
+        },
+        {
+          "path": "app/core/__init__.py",
+          "sha256": "b6cbf2e2795f1987e9ef6554aa56b0b4b3698e85dedb3fb7c2e1bce272280eee"
+        },
+        {
+          "path": "app/core/config.py",
+          "sha256": "8c03f26494af035e402bc70ac70adc5da852f425e7dc9f8d86c6970d1d797132"
+        },
+        {
+          "path": "app/core/logging.py",
+          "sha256": "20fada089c94488496207087c825e2009aae7a3aa07186dbcb57f683d885835c"
+        },
+        {
+          "path": "app/core/request_id.py",
+          "sha256": "1f1578172146107e2b165a9e63725874ce703f578d492f4385386085321d1177"
+        },
+        {
+          "path": "app/core/security.py",
+          "sha256": "01e493cbab75de105a411abdaa093231a9c1887edd8f7653978bd797502da47c"
+        },
+        {
+          "path": "app/domains/__init__.py",
+          "sha256": "c14e97aab5a59f191f09b9886bb79838c1aeade17c24a1b14a80aa16f5a731cd"
+        },
+        {
+          "path": "app/domains/timesheet/__init__.py",
+          "sha256": "4ea1284d4bcbc5d72a26763dce3476712c2511dbdd2d9e56894bbf6ba22e6be6"
+        },
+        {
+          "path": "app/domains/timesheet/config.py",
+          "sha256": "520145cb18beb9c0948d058bb80bab7e31cf6fff38cb48281b22daca0a8c3dde"
+        },
+        {
+          "path": "app/domains/timesheet/mapper.py",
+          "sha256": "cdc3b6dc11b5e7a1f22219e0ef4b172a64b5ffa465565f4340f4d9bec40fd563"
+        },
+        {
+          "path": "app/domains/timesheet/models.py",
+          "sha256": "70bab2bf946d12934f357959c30319f1c925c9014a64468fb19ad9b579d6a0be"
+        },
+        {
+          "path": "app/domains/timesheet/service.py",
+          "sha256": "8407f758cf7eb3a90ed9bd49e5b118507e776d2a9afa4a782d18e798e503422d"
+        },
+        {
+          "path": "app/main.py",
+          "sha256": "fbe0b65f014db5eca1b3bc7848b54074e471dd03b9a793d1b1255b489b6776b1"
+        },
+        {
+          "path": "app/notion/__init__.py",
+          "sha256": "49be4ca16685399a4fe9af98b7f3d7484f9f1a68fd1341626efbb94445390b91"
+        },
+        {
+          "path": "app/notion/blocks.py",
+          "sha256": "836c4d429b31bf5488b2c262e659c099af970fba16c229424f67b85703cedf9e"
+        },
+        {
+          "path": "app/notion/client.py",
+          "sha256": "4cd636ebbe69a37481d8815cb613ca9e95cde5491ab1ac80120c1c3b966a57cc"
+        },
+        {
+          "path": "app/notion/data_sources.py",
+          "sha256": "5f0f0be964933b34010d34441aa6307627d61dd2cc278ae198c5c0afe2c9fe2a"
+        },
+        {
+          "path": "app/notion/databases.py",
+          "sha256": "928127201407634dc43037be0b3304a387a24561a7ed3c7b50105767b3755e8d"
+        },
+        {
+          "path": "app/notion/errors.py",
+          "sha256": "da3595bb4bf5b27a5aaf2eaf52d44dd6765fb1dff67e73e7146492382e4aaabf"
+        },
+        {
+          "path": "app/notion/models.py",
+          "sha256": "8b42b3dc20ca6ee689aff9262e54f6209595d206233327b2f3427c955b45fd02"
+        },
+        {
+          "path": "app/notion/normalize.py",
+          "sha256": "80f6fa66698b61f63cfba58198db2fecf116b4036fee5997e0aa0c9e5de9f431"
+        },
+        {
+          "path": "app/notion/pages.py",
+          "sha256": "f73bb712cb3b0b28e9c1659e38d68a1e6c1263fb97158bb405fbb2f5890eb2fc"
+        },
+        {
+          "path": "app/notion/pagination.py",
+          "sha256": "751350d20704353ca333cd7d8807ea88120614769aca0ca1dd882a61ed459653"
+        },
+        {
+          "path": "app/notion/search.py",
+          "sha256": "be9b77745109fbf3ce8d5f2875b14ba7fc7a2414ae402a009bf7cf2b2e9682cc"
+        },
+        {
+          "path": "app/notion/service.py",
+          "sha256": "3ab32bf26b884266dba38c172738df01c5c9a9eee2c9b79ed92fcf2ffeb70a4f"
+        },
+        {
+          "path": "app/services/__init__.py",
+          "sha256": "ba9a6b7d97164bdb9877eea9af7857923784c555ef8f8c0b1a82d3bfbfddfd29"
+        },
+        {
+          "path": "app/services/notion_service.py",
+          "sha256": "de377539aa28ad6bb08aac327796b3f0413ce6c5c7322dfc52ca6bf307be20b2"
+        },
+        {
+          "path": "app/services/page_content_service.py",
+          "sha256": "bdcca5d4647431df9a575cf88620cd23defd9316b85d410ce663a9d3f2d6064f"
+        },
+        {
+          "path": "docs/WORKSPACE_STRUCTURE.md",
+          "sha256": "4b79b6bbe2a3800482d7d26504236b0ecc52a02856bc0602d5c00484ba002a17"
+        },
+        {
+          "path": "docs/handbook/notion-timesheet.md",
+          "sha256": "44b87c82c486bb7bfb11a76e5604e4236bc42dcea88326c13d40b9cf0634f576"
+        },
+        {
+          "path": "docs/spec/CUSTOM_NOTION_DATA_API_SPEC.md",
+          "sha256": "23996aa3d86b7045a00a2ed0079f3dae927f87a1c04476cb1022d64668ce8ca9"
+        },
+        {
+          "path": "exports/README.md",
+          "sha256": "6f1baf386ba0f904574f567d00487950a8beb6d43fcdf4383eb4eae3f0624823"
+        },
+        {
+          "path": "mcp/README.md",
+          "sha256": "81d154fb65a9c523e050b875148e9463a3d58c6ab578313b33599e807eeab783"
+        },
+        {
+          "path": "pyproject.toml",
+          "sha256": "5c2c1f6de97a91e85945be2b409e0920a04ec1fd2d150532f1b0758b2ebda6ae"
+        },
+        {
+          "path": "scripts/check_connection.py",
+          "sha256": "886359d38226ca8f333daad4fc31ebb44b5d0c0a3aac40cd9ae145d95df682a4"
+        },
+        {
+          "path": "scripts/dump_data_source.py",
+          "sha256": "886359d38226ca8f333daad4fc31ebb44b5d0c0a3aac40cd9ae145d95df682a4"
+        },
+        {
+          "path": "scripts/inspect_database.py",
+          "sha256": "886359d38226ca8f333daad4fc31ebb44b5d0c0a3aac40cd9ae145d95df682a4"
+        },
+        {
+          "path": "tests/__init__.py",
+          "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+        },
+        {
+          "path": "tests/conftest.py",
+          "sha256": "36c2ea41f348485e7776e5c9932cac9b29189f1aa189728b32b02b1dcc7edd4a"
+        },
+        {
+          "path": "tests/integration/__init__.py",
+          "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+        },
+        {
+          "path": "tests/integration/test_api.py",
+          "sha256": "5a94b4490d7d08054f02297e2f2785fcd7aac033239d5cd9810053cab88141aa"
+        },
+        {
+          "path": "tests/integration/test_blocks.py",
+          "sha256": "40b8a3e74e01595997472e2aad1bdeed308998d7be1405e9a758c0cb1aaff7d4"
+        },
+        {
+          "path": "tests/integration/test_live_optional.py",
+          "sha256": "fc8f36889fa939133e8c03f2009e3a3624a9670bbc3842d324100b1bd43afee6"
+        },
+        {
+          "path": "tests/integration/test_notion_mock.py",
+          "sha256": "8d0333d85e40707318b295820e130ff8e97e7adab40af13cf14e5db5be26b9ce"
+        },
+        {
+          "path": "tests/unit/__init__.py",
+          "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+        },
+        {
+          "path": "tests/unit/test_normalize.py",
+          "sha256": "c68cc3988364dd8a4cb31e043db8b022ce708ebe9790d39b1849c80b6b6bb72e"
+        },
+        {
+          "path": "tests/unit/test_pagination.py",
+          "sha256": "51af61e209c5cf867fc341e9dd99c3bac5093c67f79ba091d4f4fbcda5fb9548"
+        },
+        {
+          "path": "tests/unit/test_timesheet.py",
+          "sha256": "ca0a6af6c338d4302a4aef141ce3c8b5f5714ce8bdd1c7b58c3719ff789f4806"
+        },
+        {
+          "path": "tools/cli/check_connection.py",
+          "sha256": "cafa4f3f4b78cfb9fc2fbed8f7a88ba83ee43e2e9faebcd16eabafb6db9a00d4"
+        },
+        {
+          "path": "tools/cli/dump_data_source.py",
+          "sha256": "adc34f3413c7a7be72b44f47796c550d024fe9fe082ec6d5b0c738baa28f3714"
+        },
+        {
+          "path": "tools/cli/inspect_database.py",
+          "sha256": "7e087800852b91294eef300911cda6d3b9520513610450b9e0faa9556041c8bb"
+        }
+      ]
+    },
+    {
+      "repository": "webex-agent",
+      "url": "https://github.com/ntai0404/webex-agent.git",
+      "revision": "1557011109ff42002e6d26c11757eb774434e3d2",
+      "branch": "main",
+      "status": "",
+      "tracked_file_count": 40,
+      "skills": [
+        {
+          "path": ".agents/skills/verify-evidence/SKILL.md",
+          "name": "verify-evidence"
+        },
+        {
+          "path": ".agents/skills/webex-checkin/SKILL.md",
+          "name": "webex-checkin"
+        },
+        {
+          "path": ".agents/skills/webex-support-draft/SKILL.md",
+          "name": "webex-support-draft"
+        }
+      ],
+      "tracked_context": [],
+      "files": [
+        {
+          "path": ".agents/playbooks/checkin.md",
+          "sha256": "e3637049fe733fd4a55abe5bcc04e76e14ccc943eb7312b0c503cb79fb4b85e0"
+        },
+        {
+          "path": ".agents/playbooks/investigation.md",
+          "sha256": "646dbc759fdf61087bb2bf0b8edbefbb7f7db956f45a9991937fc065f7c958ee"
+        },
+        {
+          "path": ".agents/playbooks/onboarding.md",
+          "sha256": "fff81a4fa9cc5761d09d3bf76e2ab4bd710acef523e65a535c833785789c37a6"
+        },
+        {
+          "path": ".agents/playbooks/pause-safely.md",
+          "sha256": "028dd32e962111bf8a1ba68a4d5ac7ef075b9611b78b21496740ecfffc73c984"
+        },
+        {
+          "path": ".agents/playbooks/session-pickup.md",
+          "sha256": "ce67c016c528bf9e4cd7760a2daa834bf7bdd7449d09af731eb3e647e7f3d86e"
+        },
+        {
+          "path": ".agents/playbooks/verify-and-evidence.md",
+          "sha256": "105dd91328b8c7de33d1b61243ab83db7fba03cf079bdd113d14e4c54673c2c0"
+        },
+        {
+          "path": ".agents/skills/verify-evidence/SKILL.md",
+          "sha256": "2fa4ca9fa8fc4e84d9ff83fe00841b9a19c28a1169e3f19100533a79d207fca4"
+        },
+        {
+          "path": ".agents/skills/webex-checkin/SKILL.md",
+          "sha256": "1a79167895a352992fe3b08e8fc8d3d48f33a1e3f9c514fba70b86d53d742f74"
+        },
+        {
+          "path": ".agents/skills/webex-support-draft/SKILL.md",
+          "sha256": "c502783ae1629d93d2a75b037583a493d0f03f9574c9c43d8bcb439352cb485f"
+        },
+        {
+          "path": ".env.example",
+          "sha256": "55b6a7be2264bc9d6e611cc2157ecb6f54d95b2d8afc5130766c32269e78026a"
+        },
+        {
+          "path": ".gitignore",
+          "sha256": "241b02cbfe2a9777e173a6fe922c891678ef85d1363aa8780e3fb109de08d1d4"
+        },
+        {
+          "path": "AGENTS.md",
+          "sha256": "3e3342fb389a03afd41700941cd5a269df789b5b278ec8b87929e02fa6a7881f"
+        },
+        {
+          "path": "README.md",
+          "sha256": "a6fc2e3d4feb12a731ec356dd00374c8bfe33206873f4bae2b1e563da504d370"
+        },
+        {
+          "path": "docs/SPECIFIC_AGENT_TEMPLATE.md",
+          "sha256": "e8766afb6cff83e3fd447f5a5a42ae8ee1846bc3a163231f2825c0cff9ab6e5f"
+        },
+        {
+          "path": "docs/WORKSPACE_STRUCTURE.md",
+          "sha256": "6cc557e38e5218c116573545f1424db5f0b0b594df2b1206083d246cbfb88d7b"
+        },
+        {
+          "path": "mcp/README.md",
+          "sha256": "c6eb2c70de8461181b871b00036c27b10a0aea01324eb2a1ae9dc58a0cb9d036"
+        },
+        {
+          "path": "mcp/webex_web_mcp.py",
+          "sha256": "db96925ffec03f4dc92004c4b10aa0d5cfd21b7e6373b6417eaa25e849a0ccaa"
+        },
+        {
+          "path": "requirements-webex.txt",
+          "sha256": "a4b08f3e2d42e7f0287d74cdf772d85b41503ece67e1496475310c2ae03ebbcb"
+        },
+        {
+          "path": "setup.py",
+          "sha256": "7e6a16eb0e7c56c69fac035a804f197ea73bf90658bdf79b11548a8215fd840b"
+        },
+        {
+          "path": "tests/test_onboarding.py",
+          "sha256": "3c683248d575167db6ed1b6f7ee1a9443b24fe8bf2dc4f3c2b39a1e3e614bd5b"
+        },
+        {
+          "path": "tests/test_webex_kms_and_native.py",
+          "sha256": "6ce003c8489858800f85db99537e83dd262ea68c245536d9189e8201755d68bd"
+        },
+        {
+          "path": "tests/test_webex_oauth_and_rest.py",
+          "sha256": "c82f7cb3dc328a510fd03f70444782ef55ed974982d39a14036554c00b825479"
+        },
+        {
+          "path": "tests/test_webex_web_mcp.py",
+          "sha256": "058572ce9a6363179a6c87775afeb2b12e49a55f2d4b133cc9cbac76701d4a07"
+        },
+        {
+          "path": "tests/test_workspace_contract.py",
+          "sha256": "55d649f13c048fff5be51a6a96cb7bf5caa1003da3ab20262ca72fb343b102be"
+        },
+        {
+          "path": "tools/README.md",
+          "sha256": "da33a58cffa63facd47d3f644694e9f6ffc56bcca9ed537e61581c9acbd8a077"
+        },
+        {
+          "path": "tools/cli/audit_webex_today.py",
+          "sha256": "5e2298cddc5e5e30cb967aaa1493d378ce995cd7f8a312f2dd80b8737f64df32"
+        },
+        {
+          "path": "tools/cli/check_all_rooms_new.py",
+          "sha256": "a5a537a09c1e9eef886e9af5389f60053b05c37ffcd89d55acd7f35f1f9b5cc3"
+        },
+        {
+          "path": "tools/cli/check_meetings.py",
+          "sha256": "7b357ad2a3734102f67277f3cb9913dca536d5b27f7a743def9937972f0288d0"
+        },
+        {
+          "path": "tools/cli/find_new_rooms.py",
+          "sha256": "8a46b82cd73bc480f108528dfd51498d75fc6ab2d1e9c0a8671d8e4bd19633c9"
+        },
+        {
+          "path": "tools/cli/find_support_requests.py",
+          "sha256": "5edc09044fb2e6b3fdb64d7290cc437c75d846a60e271bf28ae7612930b41588"
+        },
+        {
+          "path": "tools/cli/find_tags.py",
+          "sha256": "1e1485966412a30bdc05807e79bb545f636950c3f5883a03732fab8910329e2d"
+        },
+        {
+          "path": "tools/cli/get_webex_messages.py",
+          "sha256": "3669d91b9d22b235b2ead78c401f522d46a9d0148df341aa17bf41f49433c4da"
+        },
+        {
+          "path": "tools/cli/search_webex_attachments.py",
+          "sha256": "782d44f84e7c27d62136bb3616d7ad2ca3cc666e53795683ab5e4cd69a83553b"
+        },
+        {
+          "path": "tools/cli/send_webex_message.py",
+          "sha256": "fe62889d9ac2539697a54e3f1b428ace7695b90aad7fdc5e35027659e9d7812d"
+        },
+        {
+          "path": "tools/legacy/MANIFEST.md",
+          "sha256": "44889a561ef6a55729201d5158b8549b6248a7c408a9d1e27e28b0b616b25e1b"
+        },
+        {
+          "path": "tools/webex_headless.py",
+          "sha256": "87020b4a7e04f4d8f174e5c64bfd6a2bc21d207e2139748c10f63014e9b6a270"
+        },
+        {
+          "path": "tools/webex_kms.py",
+          "sha256": "8ef99ada0c213e82578911bb333602f599db425bd66a829c269adca2067baefa"
+        },
+        {
+          "path": "tools/webex_oauth.py",
+          "sha256": "f11a75e1f1a0c0084c4a300e7bc88057117e69879f50021a002b03b7cc446c95"
+        },
+        {
+          "path": "tools/webex_onboarding.py",
+          "sha256": "58d050f4b29814b7756277bb65825daf627491b439c3bb59a3cd0e8bc54410e0"
+        },
+        {
+          "path": "tools/webex_rest.py",
+          "sha256": "6fa0f9aef5ab2cdee5cc34537865ce125fc86dbeaa866de15236a24b7b286242"
+        }
+      ]
+    },
+    {
+      "repository": "zalo-agent",
+      "url": "https://github.com/ntai0404/zalo-agent.git",
+      "revision": "70bc6c86f2797958901c26a8ca7f6830418c19bc",
+      "branch": "main",
+      "status": "",
+      "tracked_file_count": 108,
+      "skills": [
+        {
+          "path": ".agents/skills/browse-open/SKILL.md",
+          "name": "browse-open"
+        },
+        {
+          "path": ".agents/skills/open-visible-chromium/SKILL.md",
+          "name": "open-visible-chromium"
+        },
+        {
+          "path": ".agents/skills/verify-evidence/SKILL.md",
+          "name": "verify-evidence"
+        },
+        {
+          "path": ".agents/skills/zalo-agent-mode/SKILL.md",
+          "name": "zalo-agent-mode"
+        },
+        {
+          "path": ".agents/skills/zalo-checkin/SKILL.md",
+          "name": "zalo-checkin"
+        },
+        {
+          "path": ".agents/skills/zalo-reply-draft/SKILL.md",
+          "name": "zalo-reply-draft"
+        }
+      ],
+      "tracked_context": [
+        "context/datasets/message.schema.json",
+        "context/domain-overview.md",
+        "context/handoffs/2026-11-21_zalo-agent-rebuild-resume.md"
+      ],
+      "files": [
+        {
+          "path": ".agents/agents/coordinator.md",
+          "sha256": "bc99475383f6aeaf886ecf229edc096c940cb2b78883fcaa9a6525b108d3c40f"
+        },
+        {
+          "path": ".agents/agents/investigator.md",
+          "sha256": "ad57623f19dc18ec302672c87584825047d3f8129d450de9535246bf7dac9075"
+        },
+        {
+          "path": ".agents/agents/verifier.md",
+          "sha256": "292dcd714ce7c4c26e643385cf1219c059816055782202c00b38a63e210b1e35"
+        },
+        {
+          "path": ".agents/playbooks/checkin.md",
+          "sha256": "9c942a31eb34bf8e38336fd4ac01e34dc693c9e6eba424293ab8457499c6a222"
+        },
+        {
+          "path": ".agents/playbooks/execute-action.md",
+          "sha256": "a3e58b75b815782f6c49c45a3c9a89d037f5f88d73fdfdc7ebc2b278f7559f9e"
+        },
+        {
+          "path": ".agents/playbooks/figure-it-out.md",
+          "sha256": "2e85f36fe5f64a3f1a526ff6bbe4d128bcc1ef1676a0d695bbc7fcaff1a67f10"
+        },
+        {
+          "path": ".agents/playbooks/investigation.md",
+          "sha256": "d95cbbb3229c053bf87ed299f448c4b8dff484cb547a391df1fbe6f034eb58e2"
+        },
+        {
+          "path": ".agents/playbooks/onboarding.md",
+          "sha256": "e961708ffbfb09c0bfe0a6e5e356a37814f5bf2a5fdcdf7530b1c2d934e07be3"
+        },
+        {
+          "path": ".agents/playbooks/pause-safely.md",
+          "sha256": "b98362384f0f7ce50c428b78d6452d6ea27b25593432c621a0f24f41fe465776"
+        },
+        {
+          "path": ".agents/playbooks/session-pickup.md",
+          "sha256": "f554677ee3d9e23efd382aaa64485776668c2503f7076074540481406a3f8010"
+        },
+        {
+          "path": ".agents/playbooks/verify-and-evidence.md",
+          "sha256": "58a8f6ca13ff7da24ab74513512f3383a80e1d6f9b7693fee2a9456b7ebd3fa0"
+        },
+        {
+          "path": ".agents/skills/browse-open/.gitignore",
+          "sha256": "e8b5af30de97cfe21e5cf3b26b842b71e13eaa22f04ac6ebbc22c3bbf2f3b838"
+        },
+        {
+          "path": ".agents/skills/browse-open/README.md",
+          "sha256": "a21e9506b5f54b9e015edcce89cef1a80e366ec8b8e8ab97cc1cec0605f23719"
+        },
+        {
+          "path": ".agents/skills/browse-open/SKILL.md",
+          "sha256": "9b0b6a94522590229ecfc1a235b30c2217b87f57144f4d0f950f01c76de9639b"
+        },
+        {
+          "path": ".agents/skills/browse-open/agents/openai.yaml",
+          "sha256": "4446397e166c469ca8e65854b7d9a50045daff19c32f62f1025bd5b1cbee8ffa"
+        },
+        {
+          "path": ".agents/skills/browse-open/references/capabilities.json",
+          "sha256": "0d10dae34bfaaae0d6b3905f29b4a86a57060b44faaf35f22a6ae6a88603c221"
+        },
+        {
+          "path": ".agents/skills/browse-open/references/chrome-native.md",
+          "sha256": "227a502c8050f2f954bfa6dd9d8eb47f9ebc9d4b691834fd8dd6190d49823d97"
+        },
+        {
+          "path": ".agents/skills/browse-open/references/chromium.md",
+          "sha256": "38023779ab98b769b679ad22cfb2e8bc52238894ea3fbaefc5f9d22c589e0349"
+        },
+        {
+          "path": ".agents/skills/browse-open/references/cli.md",
+          "sha256": "ab62b2bd36abc0d30e93b336e0c499ab2a0a5d518cbc61a23a8537b4babf5b1a"
+        },
+        {
+          "path": ".agents/skills/browse-open/references/verification.md",
+          "sha256": "1d469e456539ea9783667b6eff3b8a3943af9923dabbb844ff52cc7101d1e626"
+        },
+        {
+          "path": ".agents/skills/browse-open/scripts/agis.mjs",
+          "sha256": "57e3437ad462893ec2324dfbbfa58362863260a84239611cb50602cb78610485"
+        },
+        {
+          "path": ".agents/skills/browse-open/scripts/browse-open.mjs",
+          "sha256": "08af6e694124d2eb4cbc8305a6f48d1c4a0fd9302c7a95a9c3f7626d00462472"
+        },
+        {
+          "path": ".agents/skills/browse-open/scripts/core.mjs",
+          "sha256": "e92f31ebc6670e4bec36d6ff0767a3879ebb7ed6d672581d254bb51c905c6ef2"
+        },
+        {
+          "path": ".agents/skills/browse-open/scripts/dom.mjs",
+          "sha256": "a4d17c65c724723e2b7ad0f69b3c146a345e8fc96e36aeb94d1ddecb9bfbe48c"
+        },
+        {
+          "path": ".agents/skills/browse-open/scripts/mcp-server.mjs",
+          "sha256": "49e7f460cce3b1b9a634a21a98b3fbf4c58252e0ce4210c3024d5bb2370e25ec"
+        },
+        {
+          "path": ".agents/skills/browse-open/scripts/plan.mjs",
+          "sha256": "19b45b3dab365b8da16666b64e6b5b77fc10f5dcf30df261b46f37de6783b7b3"
+        },
+        {
+          "path": ".agents/skills/browse-open/scripts/profile-copy.mjs",
+          "sha256": "464df14071be2a0b9af3a8360419e9779624989d61b30b0d6328a01bbd5a5057"
+        },
+        {
+          "path": ".agents/skills/browse-open/scripts/windows.ps1",
+          "sha256": "a0508a00034f0f8ac01b91637159ae77e0dbd0fa4a64ad0f6349df62e4aa0b13"
+        },
+        {
+          "path": ".agents/skills/browse-open/tests/agis.test.mjs",
+          "sha256": "ea4a0412123c2a6fe254939478f3db55bd29b09d4ab516fc202f51ab4c18b61c"
+        },
+        {
+          "path": ".agents/skills/browse-open/tests/antigravity-cold.mjs",
+          "sha256": "a01a0a1d619a236b31fbb3d5fbf2e88b7559b5852a2e82ba03ee12a2baefdaa6"
+        },
+        {
+          "path": ".agents/skills/browse-open/tests/antigravity-five.mjs",
+          "sha256": "c7c3b8792156c66175f4b06e9b43d0e762cdc978089b6603df6883b476faf975"
+        },
+        {
+          "path": ".agents/skills/browse-open/tests/antigravity-native-dom.mjs",
+          "sha256": "88ee78493c81d536b93705189142b0ccfdd7429082ba6caec670edfef2e308ab"
+        },
+        {
+          "path": ".agents/skills/browse-open/tests/antigravity.session.json",
+          "sha256": "383829078ec20dafde52adc1d1c7a8a7c8c07ba41b893d080d42742dce81caa0"
+        },
+        {
+          "path": ".agents/skills/browse-open/tests/chromium.test.mjs",
+          "sha256": "205c29bf8a218984f0e8da9b1331e91c0b452e12a78965f269ce1900d470f23a"
+        },
+        {
+          "path": ".agents/skills/browse-open/tests/harness.test.mjs",
+          "sha256": "d81217e27cf0d06d8bd59241e0078ff6ab351e4638b00041e5fd77b2517a3b04"
+        },
+        {
+          "path": ".agents/skills/browse-open/tests/live.test.mjs",
+          "sha256": "e57def1b667de64c113041464b29ce975891851efe4cc90557bc1d689599485b"
+        },
+        {
+          "path": ".agents/skills/browse-open/tests/mcp.test.mjs",
+          "sha256": "b94134c7708aac4e07b4b3ff6dd679655a6e1f97f8e21d8d6ef885470d1e506f"
+        },
+        {
+          "path": ".agents/skills/browse-open/tests/native.test.mjs",
+          "sha256": "66127734bbf9f029996edeab8e2d6ef3d5e18b622cc66eb8a20588253f5c47ef"
+        },
+        {
+          "path": ".agents/skills/browse-open/tests/plan.test.mjs",
+          "sha256": "90f723ce70a9d6573ac3100bb3b46e39245145d89ff2c6a77fe28eac7cf7579d"
+        },
+        {
+          "path": ".agents/skills/browse-open/tests/profile-copy.test.mjs",
+          "sha256": "89cccca69465c0e9a7f50ed3119eebdf07755138d8c9ab5580aec02e867e4580"
+        },
+        {
+          "path": ".agents/skills/open-visible-chromium/SKILL.md",
+          "sha256": "22007c0ba822530bd8a4eeffb10a153fe998a03fe1777cc4ff30e03bf8b8dfa3"
+        },
+        {
+          "path": ".agents/skills/open-visible-chromium/agents/openai.yaml",
+          "sha256": "e866984676677bea455e57874ee9b1749061ebbbc328b04d2b6c69f686aad990"
+        },
+        {
+          "path": ".agents/skills/open-visible-chromium/references/connection.md",
+          "sha256": "b31d7ddb6d88b6e7a05392f1fc8430c25d0086c4825c22b54553ccbd4553a549"
+        },
+        {
+          "path": ".agents/skills/open-visible-chromium/scripts/inspect-chromium.ps1",
+          "sha256": "dc9704f5c1800102a90f47b7a005afd7a9c6a9ce4cdf6e45ea505d1a727d0748"
+        },
+        {
+          "path": ".agents/skills/verify-evidence/SKILL.md",
+          "sha256": "53163e0ce6a7c03faf91ea0fea30fbc9538f738194b0184b42ce4fdf7645b1e4"
+        },
+        {
+          "path": ".agents/skills/zalo-agent-mode/SKILL.md",
+          "sha256": "a2a79609fd67d9329e017dd873605a293bf5326877e99c81e1d719508b409014"
+        },
+        {
+          "path": ".agents/skills/zalo-checkin/SKILL.md",
+          "sha256": "6e2ae0d1bba05899905296ad93b4d021e6e218c11f4c84c152efbb576d70cf15"
+        },
+        {
+          "path": ".agents/skills/zalo-reply-draft/SKILL.md",
+          "sha256": "07a3195b75e308d04fdb5652183ae043f3949dd9f0b885509a0582d8e77d86e5"
+        },
+        {
+          "path": ".env.example",
+          "sha256": "89d466550cb44b42c7455de6fb088395fa36bfd22553c2681fb171a616f12cda"
+        },
+        {
+          "path": ".gitignore",
+          "sha256": "1c365e7104e88fece32d0bf225a4fb5db5e5167580c719d15be4c292def02b86"
+        },
+        {
+          "path": ".kiro/specs/zalo-session-key-extraction/.config.kiro",
+          "sha256": "38c1c86031d512f0e18ef54edcbb96ed79a46712d12ade1d696f6454835234b4"
+        },
+        {
+          "path": ".kiro/specs/zalo-session-key-extraction/design.md",
+          "sha256": "4f34fb6b7f7e9de4190dc2560a28b62a52d7cf0f501a09a5482e5799312d2ded"
+        },
+        {
+          "path": ".kiro/specs/zalo-session-key-extraction/requirements.md",
+          "sha256": "85d5aeb4e0853a417cb16b74feadf94bf26ff34e2a94f3336064b5f4834fa0a8"
+        },
+        {
+          "path": ".kiro/specs/zalo-session-key-extraction/tasks.md",
+          "sha256": "8fecbed212c4f02f526b43cbb271d819fc4e0eeb309551e7a788e3343af16ad8"
+        },
+        {
+          "path": "AGENTS.md",
+          "sha256": "61fa270a40d1c13f04fa8f8eac3139fdd10228c8e166564a6929fc0917187733"
+        },
+        {
+          "path": "README.md",
+          "sha256": "5060090c3a16f98e48630eb59b658ecf21023302f58ad1d7504e120dfec09622"
+        },
+        {
+          "path": "context/datasets/message.schema.json",
+          "sha256": "51779e20d883700e09514f3311953b58aa3365e144fa30309653a7b6b546ea2a"
+        },
+        {
+          "path": "context/domain-overview.md",
+          "sha256": "5289a1d2b6527f50539cf2d74de9477d2aaa1951517b1147f25b76775559ed61"
+        },
+        {
+          "path": "context/handoffs/2026-11-21_zalo-agent-rebuild-resume.md",
+          "sha256": "831bff1b33a1e9176e9c70df545276ed41f0c70a6fd5c689e2b9a8e00219b5c3"
+        },
+        {
+          "path": "docs/DB_DIRECT.md",
+          "sha256": "09c02015c857bbd0025dc413306cc155d3eae12bdaa5a7cf7733466795290b9c"
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "sha256": "a08e0c5460909fb04dc3547abb82a8313576d01b0056b6448eb316150ef13e9c"
+        },
+        {
+          "path": "docs/SPECIFIC_AGENT_TEMPLATE.md",
+          "sha256": "59c350c6080f0a4f31ffb4f44d7f4f76c7be507ded526b75bc3cba563e2e46e9"
+        },
+        {
+          "path": "docs/TEMPLATE_COMPLIANCE_REPORT.md",
+          "sha256": "2dd2cda64db7579222617703e5197e9b4d7189e4d31e283945bff744bb3b74f0"
+        },
+        {
+          "path": "docs/WORKSPACE_STRUCTURE.md",
+          "sha256": "480ef5acceeae25072c2c8fdb5d283e2f64a72cafaee468c0325530967c769c0"
+        },
+        {
+          "path": "docs/reference/ANTIGRAVITY_CHROME_CDP.md",
+          "sha256": "9b728e7eefeefdd911fd21144f7b05c52bac1aabf6cf9dd550ffdb6d41bf0be4"
+        },
+        {
+          "path": "package-lock.json",
+          "sha256": "70948dace366716ef727a116e4402b4953fc02937d447862ccdbca44f289038b"
+        },
+        {
+          "path": "package.json",
+          "sha256": "d8959c97fdeee53a9357e936bd4bde6b9fd787e45ecfbd96ee9e01ea7017c437"
+        },
+        {
+          "path": "records/README.md",
+          "sha256": "fc79bb4b1feef00c25fc1ff3e22a4d3d1bafc4ace21e80351ebabb78017fde4b"
+        },
+        {
+          "path": "records/decisions.tsv",
+          "sha256": "68320e74a0bd201707534e4c6c192dec8468e9c84b23acb7d3edbd865b9f918e"
+        },
+        {
+          "path": "records/evidence/.gitkeep",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "records/reports/.gitkeep",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "tests/db-direct-acceptance.test.mjs",
+          "sha256": "0e939f37f0e774fc486a5adb929fe9a2963b99777168a8511db40b22114d69d8"
+        },
+        {
+          "path": "tests/db-direct-properties.test.mjs",
+          "sha256": "0e1162f097f3953a7154f060660288c33ffc33a26bf7fc48a2d7f014d2aa765a"
+        },
+        {
+          "path": "tests/dedup-logger.test.mjs",
+          "sha256": "376d18a51856b5b672df6fb350295d897b8b1270670094dc29a59b5a09f91ee8"
+        },
+        {
+          "path": "tests/desktop-cdp.test.mjs",
+          "sha256": "2dae9d012042b2af5ac4b309a1dc51c2818870d538f61953ab4ce566cdb32058"
+        },
+        {
+          "path": "tests/desktop-content-codec.test.mjs",
+          "sha256": "a41c33b419891d11addc4b376ea3c9995f19b62353ff2877d19ff9be22af5d9e"
+        },
+        {
+          "path": "tests/desktop-database.test.mjs",
+          "sha256": "c2323fb28dec1ee77d81cd9eba805395770a820a555e0aaf081cef1b4e2d0f4b"
+        },
+        {
+          "path": "tests/desktop-db-reader.test.mjs",
+          "sha256": "1e514571de11346b4c65242da8f53b7f347890ce5b7ce72c00a82680186a7b02"
+        },
+        {
+          "path": "tests/desktop-key-extractor.test.mjs",
+          "sha256": "81029a995c2de551a6f63ae5dd5d9b45e9a3595e60075645cd7da894343e4d54"
+        },
+        {
+          "path": "tests/fixtures/records/zalo/conversations.json",
+          "sha256": "c1b7b606848697331459f23bcb27881a5b9a6b14e49fd7eb0b8dfcbe8ffdee07"
+        },
+        {
+          "path": "tests/fixtures/records/zalo/history.ndjson",
+          "sha256": "979fb56f9458050e383e5e55b2539d1fe1c04d8399a26fc7087cfa774a88ba47"
+        },
+        {
+          "path": "tests/fixtures/records/zalo/realtime.ndjson",
+          "sha256": "48b8b621b600a35d9a9713769a7f55c6a1c597c9db0b682b3d0b894ee5ba642b"
+        },
+        {
+          "path": "tests/live/zalo-data-acceptance.mjs",
+          "sha256": "1f532af8d1577e2a37f65712509eecf6415d5c63b76a8fe25c56ef24454aee97"
+        },
+        {
+          "path": "tests/live/zalo-live.smoke.mjs",
+          "sha256": "15c0aa969c413919fd1162b81e73f015484298013c821751c1f677d273d45d7d"
+        },
+        {
+          "path": "tests/mcp-contract.test.mjs",
+          "sha256": "10f507eb3c992ab6631739e7959ffa830e64e249c28e2fb50d96594ca29a7348"
+        },
+        {
+          "path": "tests/normalize.test.mjs",
+          "sha256": "28b03840ad5fcbd963bd16b21c33cb35bc72297b682c5bcb2ecca120f5ba0fb8"
+        },
+        {
+          "path": "tests/store.test.mjs",
+          "sha256": "858224674a3155ed67ca61bbc0c92c469cfd785efe21c9c3c7c485e246c9a6c4"
+        },
+        {
+          "path": "tests/workspace-contract.test.mjs",
+          "sha256": "9e62d252bd3de9973fc6848b07acff62fde745caa6f5422511627751e1ab9975"
+        },
+        {
+          "path": "tools/README.md",
+          "sha256": "aa11af35a2f10faf773c151154266a951ab829b7179517b7495735a7aa2fa7ad"
+        },
+        {
+          "path": "tools/cli/zalo-database-inspect.js",
+          "sha256": "6e8413259b4ec389db8a879e9af65eb9dc71a764ac19cfe1b465d5fdff2487f5"
+        },
+        {
+          "path": "tools/cli/zalo-desktop-sync.js",
+          "sha256": "536721f8cc1ba78914f16f1e0b17648bb0aa8799b8af2cc43cf7bd95435460bb"
+        },
+        {
+          "path": "tools/cli/zalo-directory.js",
+          "sha256": "c996184614dad9647749c711955e56e9fbdf0574db14df5bc737ef1587f89ab4"
+        },
+        {
+          "path": "tools/cli/zalo-setup.js",
+          "sha256": "713683d412e74c7e684c763ec3831570790c944335f5944c7c3203aeb0e32600"
+        },
+        {
+          "path": "tools/cli/zalo-status.js",
+          "sha256": "39263fe61cf4f81b7a4130b8f5601467d39bc59b8f40ff6397f49db6b4b7a5e7"
+        },
+        {
+          "path": "tools/legacy/MANIFEST.md",
+          "sha256": "f5bb84539a650cd7546f5863503c7e1b68c8f4a1e7bf8b698fe63d567d81c59f"
+        },
+        {
+          "path": "tools/mcp/README.md",
+          "sha256": "e2d5cb9a2bf3232303a0f3c3c22b4c974d2a5ca606c4d20c37868265f411c764"
+        },
+        {
+          "path": "tools/mcp/zalo-mcp.mjs",
+          "sha256": "aa6c7fa370c28abaf6a7686d439ac44243f05e0a9208d76eb56cfb7d94f4be2d"
+        },
+        {
+          "path": "tools/zalo/dedup.js",
+          "sha256": "889453c5848efff76bc51f58d9fac481691379adb917a6abfee69b36fddae819"
+        },
+        {
+          "path": "tools/zalo/desktop-cdp.js",
+          "sha256": "0ae23a7deb6978bea7f6ed5c60517e651afcfacedfe1a34cb37fec0a75a31877"
+        },
+        {
+          "path": "tools/zalo/desktop-content-codec.js",
+          "sha256": "81a840daaed8fcc755ac71722644c4850ed08a2990d7c918b826574fd4f7d4cd"
+        },
+        {
+          "path": "tools/zalo/desktop-database.js",
+          "sha256": "c9e3b01a3d6f5b378c22b13b5e063216b256ed9a821d29882b6f5d516f1481ee"
+        },
+        {
+          "path": "tools/zalo/desktop-db-reader.js",
+          "sha256": "edd785ea0eeb8a21202cc0c83b36a106fac1cbfc13211ab8c7ee0d8dcc97ab85"
+        },
+        {
+          "path": "tools/zalo/desktop-key-extractor.js",
+          "sha256": "b34f2d625097ab8db4617bd93d7dc5ef4530f5e13bcff4a8ca5893c993def436"
+        },
+        {
+          "path": "tools/zalo/desktop-key-scan.ps1",
+          "sha256": "f5b0ca4bcb75847d0a5b414a34e20838b24b7fc1044e627ed90ba7ed06e46477"
+        },
+        {
+          "path": "tools/zalo/logger.js",
+          "sha256": "914b83ab00f8b51ad87f19176633bf58b00c37ec532dd5656798a726e01288d7"
+        },
+        {
+          "path": "tools/zalo/normalize.js",
+          "sha256": "c9568ccbb1827788f097433f3015c2eb0e91c9bfc6b012ccc118d823fc02af69"
+        },
+        {
+          "path": "tools/zalo/paths.js",
+          "sha256": "984fcc5c053fa0230e97b1a2c31d17aeeea59ad6794efbeb18b0d5a62f2f301a"
+        },
+        {
+          "path": "tools/zalo/store.js",
+          "sha256": "ed9fe640767b10a6ed9182fefb81493effe3d6ece95fea3d680fa7399e5151f7"
+        }
+      ]
+    }
+  ]
+}
