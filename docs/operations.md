@@ -2,7 +2,7 @@
 
 ## Tiếp nhận công việc
 
-1. Mở thư mục gốc của workspace trong Codex và tạo phiên mới.
+1. Mở gốc AGIS bằng runtime người dùng chọn. Yêu cầu agent đọc [AGENTS.md](../AGENTS.md) nếu runtime chưa tự nạp file này. Không tự khởi chạy runtime khác.
 2. Gửi mục tiêu, đầu ra và các giới hạn đã biết. Không cần nhớ tên skill.
 3. Kiểm tra brief và phần còn thiếu trong câu trả lời. Với việc chuyên trách lúc danh mục rỗng, mong đợi brief đã soạn và phần thực thi `BLOCKED`, chưa gửi đi.
 4. Với công việc kéo dài, kiểm tra mục tương ứng trong [state.md](../state.md). Không tạo thêm một bảng theo dõi song song.
@@ -25,11 +25,19 @@ Nếu chỉ xem trạng thái, yêu cầu không thay đổi file. Nếu đổi 
 
 Cung cấp brief, artifact và bằng chứng có sẵn. Agent phải đánh giá theo từng tiêu chí. Kết quả chưa chạy là `NOT_TESTED`; đầu ra được báo hoàn thành nhưng chưa truy cập được không đủ để đóng việc.
 
-Nếu artifact nằm ngoài workspace, quyền đọc phụ thuộc phiên Codex. Không di chuyển dữ liệu nhạy cảm vào workspace chỉ để vượt qua giới hạn quyền.
+Nếu artifact nằm ngoài workspace, quyền đọc phụ thuộc runtime và phiên hiện tại. Không di chuyển dữ liệu nhạy cảm vào workspace chỉ để vượt qua giới hạn quyền.
 
 ## Tiếp nhận bot sau này
 
-Làm theo [hướng dẫn tiếp nhận](../bots/README.md) khi có yêu cầu tích hợp cụ thể. Chọn cách gọi dựa trên khả năng thực tế của bot và công cụ Codex lúc đó. Hồ sơ Markdown không tự cấp quyền và không tự tạo kết nối.
+Làm theo [hướng dẫn tiếp nhận](../bots/README.md) khi có yêu cầu tích hợp cụ thể. Chọn cách gọi dựa trên chức năng của bot và công cụ thực tế của phiên. Không mặc định mỗi bot là một AI agent riêng. Hồ sơ Markdown không tự cấp quyền và không tự tạo kết nối.
+
+## Chuyển runtime trong tương lai
+
+Giữ nguyên prompt, quy trình, nguyên tắc, danh mục và state. Kiểm tra cơ chế nạp chỉ dẫn của runtime đích trước khi thêm điểm vào native. Điểm vào chỉ tham chiếu core. Nếu chưa có cơ chế native đã xác minh, dùng yêu cầu đọc AGENTS.md trực tiếp và ghi phần chưa kiểm chứng.
+
+Không coi cấu hình xác thực, model, quyền hoặc kết nối của runtime trước là cấu hình dùng chung. Nếu công việc có run ID đang chạy, xác minh trạng thái qua kết nối hợp lệ trước khi giao lại. Không có kết nối thì báo BLOCKED; không gửi trùng.
+
+Việc mở rộng hoặc chạy thử một runtime khác cần nằm trong yêu cầu của người dùng. Đợt refactor hiện tại không cho phép gọi AI agent khác.
 
 ## Bảo trì
 

@@ -9,6 +9,7 @@ Không có.
 ## Quyết định và thay đổi phạm vi
 
 - 2026-11-29: Chỉ xây tầng tổng. Chưa tích hợp bot chuyên trách. Người dùng chấp nhận bốn thành phần `prompt.md`, `skills/`, `rules/`, `bots/` là blueprint cộng đồng, không phải repository chính thức của Lauren Tan.
+- 2026-11-29: AGIS Core độc lập runtime. Đợt refactor chỉ gỡ phụ thuộc và mở đường mở rộng; không gọi AI agent của runtime khác, không tạo thêm adapter hoặc tích hợp bot chức năng. Webex, Zalo và MIS thuộc tầng bot nhỏ của AGIS.
 
 ## Cách cập nhật
 

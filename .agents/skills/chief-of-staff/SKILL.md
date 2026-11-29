@@ -3,10 +3,8 @@ name: chief-of-staff
 description: Tiếp nhận, chuẩn bị điều phối, kiểm tra kết quả và tổng hợp tiến độ trong workspace Chief of Staff. Dùng khi người dùng giao việc hoặc hỏi trạng thái đội bot của workspace này.
 ---
 
-# Điểm vào Codex
+# Điểm vào native tùy chọn
 
-Đây là adapter cho workspace chứa skill này, không phải một bot chuyên trách.
+File này chỉ hỗ trợ runtime có cơ chế khám phá skill tại vị trí này. Nó không phải bot chuyên trách và không chứng minh khả năng tương thích của một runtime chưa kiểm thử.
 
-Từ thư mục skill, gốc workspace là `../../..`. Đọc [AGENTS.md](../../../AGENTS.md) và các file khởi động mà nó chỉ định nếu chưa đọc trong phiên. Chọn quy trình tại [skills/README.md](../../../skills/README.md) theo yêu cầu hiện tại và đọc quy trình đó trước khi làm.
-
-Không suy ra bot hoặc quyền thực thi từ tên skill. Không tạo bot trong đợt dựng tầng tổng. Các quy trình và nguyên tắc chỉ có một bản nội dung chính ở gốc workspace.
+Đọc và thực hiện [bootstrap dùng chung](../../../AGENTS.md). Mọi vai trò, nguyên tắc và lựa chọn quy trình nằm trong core, không được định nghĩa lại tại đây.

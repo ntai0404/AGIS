@@ -20,19 +20,15 @@ Người dùng cung cấp [video của Peter Yang với Peng Zheng và Lauren Ta
 | Chi tiết lời nói tại 19:26 | Người dùng chỉ mốc; có transcript bên thứ ba; chưa xem nghe trực tiếp | Không trích nguyên văn hoặc coi là prompt gốc |
 | Bốn thành phần `prompt.md`, `skills/`, `rules/`, `bots/` | Blueprint cộng đồng được người dùng chấp nhận | Giữ tên và trách nhiệm, không nhận là cấu trúc nội bộ của Lauren |
 | Tên các skill trong workspace, trạng thái task, cách ghi brief | Quyết định chuyển thể cho bản này | Tài liệu hóa để dùng được; không gán nguồn cho Lauren |
-| `state.md`, adapter Codex và script kiểm tra | Bổ sung cục bộ | Giữ phiên liên tục, nạp chỉ dẫn và phát hiện cấu trúc hỏng |
+| `state.md`, điểm vào native và script kiểm tra | Bổ sung cục bộ | Giữ phiên liên tục, nạp chỉ dẫn và phát hiện cấu trúc hỏng |
 | Bot tương lai, connector, lịch chạy, group chat | Chưa tích hợp, chưa kiểm thử | Chỉ mô tả điểm tiếp nhận; không báo sẵn sàng thực thi |
 
 Không sử dụng các gói Chief of Staff của tác giả khác làm mẫu thay thế. Không cài pstack hay một framework điều phối.
 
-## Cơ chế Codex đã đối chiếu
+## Ranh giới giữa core và runtime
 
-Đã tải Codex manual chính thức và đọc các mục liên quan. Các nguồn gốc được manual dẫn tới:
+Các cơ chế và nguồn riêng của Codex được tách sang [ghi chú runtime](runtimes/codex.md). Lần kiểm chứng Codex cũ là bằng chứng của bản trước refactor, không chứng minh mọi runtime có thể dùng cấu hình đó.
 
-- [AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md): Codex khám phá chỉ dẫn khi bắt đầu chạy. File dự án có thể dẫn tới tài liệu chuyên biệt. Việc đọc file được dẫn là hành vi của agent, không phải cơ chế include Markdown tự động.
-- [Build skills](https://learn.chatgpt.com/docs/build-skills): skill có `SKILL.md`, metadata `name`, `description`; Codex đọc metadata trước rồi mở nội dung khi dùng. `.agents/skills/` là vị trí khám phá skill dự án.
-- [Rules](https://learn.chatgpt.com/docs/agent-configuration/rules): `.rules` là chính sách thực thi lệnh và có điều kiện nạp riêng. Vì vậy `rules/operating.md` trong blueprint không thay thế chính sách đó.
+Trong bước audit đã đọc tài liệu chính thức về [CLAUDE.md](https://code.claude.com/docs/en/memory), [Claude Code skills](https://code.claude.com/docs/en/skills), [Antigravity rules](https://antigravity.google/docs/rules/) và [Antigravity skills](https://antigravity.google/docs/skills/). Tài liệu cho thấy đường dẫn discovery và cách import có khác nhau. Điều đó không đủ để tuyên bố các bản cài tại máy này tương thích.
 
-Quyết định chuyển thể: AGENTS.md nạp các chỉ dẫn, một skill native dẫn về quy trình chính và không sửa cấu hình cá nhân. Không dùng `model_instructions_file`, không thay system prompt, không nới sandbox.
-
-Các cơ chế được tài liệu hóa không đồng nghĩa đã chạy thành công trên mọi giao diện Codex. [Kết quả kiểm chứng](verification-results.md) ghi phiên bản, bài thử và giới hạn của lần chạy tại máy này.
+Theo phạm vi người dùng chốt lại, không gọi AI agent của runtime khác và không tạo adapter mới trong đợt này. Core chỉ yêu cầu đọc file và làm theo bootstrap. Cách auto-load, quyền thực thi và bot invocation phải được xác minh riêng khi có yêu cầu tích hợp runtime cụ thể.

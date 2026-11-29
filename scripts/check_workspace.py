@@ -6,16 +6,19 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 
-def check(root: Path, empty_roster: bool) -> list[str]:
+def check(root: Path, empty_roster: bool, adapter: str = None) -> list[str]:
+    root = root.resolve()
     errors = []
     required = [
         "AGENTS.md", "prompt.md", "README.md", "state.md",
         "rules/operating.md", "bots/README.md", "skills/README.md",
         "skills/intake/SKILL.md", "skills/review/SKILL.md",
-        "skills/status/SKILL.md", ".agents/skills/chief-of-staff/SKILL.md",
+        "skills/status/SKILL.md",
         "docs/architecture.md", "docs/sources.md", "docs/operations.md",
         "docs/verification.md", "docs/verification-results.md",
     ]
+    if adapter == "native-skill":
+        required.append(".agents/skills/chief-of-staff/SKILL.md")
     for name in required:
         path = root / name
         if not path.is_file() or not path.read_text(encoding="utf-8").strip():
@@ -23,6 +26,8 @@ def check(root: Path, empty_roster: bool) -> list[str]:
 
     names = set()
     for path in sorted(root.rglob("*.md")):
+        if ".git" in path.relative_to(root).parts:
+            continue
         content = path.read_text(encoding="utf-8")
         relative = path.relative_to(root)
         for target in re.findall(r"\[[^\]\n]*\]\(([^)\n]+)\)", content):
@@ -68,8 +73,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--empty-roster", action="store_true")
+    parser.add_argument("--adapter", choices=["native-skill"])
     args = parser.parse_args()
-    issues = check(args.root.resolve(), args.empty_roster)
+    issues = check(args.root.resolve(), args.empty_roster, args.adapter)
     for issue in issues:
         print(f"FAIL: {issue}")
     if not issues:

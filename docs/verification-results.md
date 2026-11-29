@@ -1,5 +1,7 @@
 # Kết quả kiểm chứng
 
+Đây là kết quả lịch sử của bản trước refactor agent-agnostic, tương ứng các file vận hành tại commit `da481f7`. Không dùng hash hoặc kết quả này để khẳng định bản core hiện tại đã chạy lại các bài thử mô hình. Xem [audit hiện tại](agent-agnostic-audit.md). Giữ nguyên các artifact trong `evidence/` để có thể đối chiếu lịch sử.
+
 Ngày chạy: 2026-11-29, Asia/Saigon. Kiểm tra tại Windows bằng Python 3.11 và Codex CLI 0.172.0. Các lượt hành vi chạy bằng `codex exec` trong bản sao riêng, không tích hợp agent con vào workspace.
 
 ## Kết quả tầng tổng
