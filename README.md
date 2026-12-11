@@ -81,10 +81,18 @@ Khi đồng bộ, lấy commit mới của `main` từ repo nguồn và thay to�
 
 ## Phạm vi Git của AGIS
 
-Git mẹ công bố Engineering dùng chung và tài liệu quản lý của các project có repo nguồn public. Khi onboarding, agent xác định đúng remote gắn với sản phẩm, kể cả khi remote đó có tên khác `origin`. Checker hỗ trợ GitHub.com, GitLab.com và Bitbucket.org. Với host khác, tài liệu ở local cho đến khi có cách xác minh visibility của nguồn.
+Bản quản lý gốc nằm ở `management/<project>/` trên máy. Khi onboarding, xác định **repo nguồn** để truy vết sản phẩm và **repo đích** do người dùng chọn để chia sẻ tài liệu. Giữ tài liệu local khi chưa có đích. Với URL đích, dùng checkout khớp URL hoặc clone vào vị trí trống, chọn đúng nhánh nhận tài liệu rồi chạy từ gốc AGIS:
 
-- **Repo public.** Chạy `python -B engineering/custom/check_git_boundary.py --share <project> <remote>` từ gốc AGIS. Với checkout nguồn nằm ngoài AGIS, thêm `--source "<thư-mục-checkout>"`. Sau khi xác minh, stage thay đổi `.gitignore` cùng các tài liệu Markdown dành cho team nằm trực tiếp ở `management/<project>/`. Khi check-in commit, rà diff tài liệu và đối chiếu thông tin định công bố với repo nguồn public. Giữ nội dung dành riêng cho máy, khách hàng hoặc công việc chưa công bố ở thư mục con local.
-- **Repo private, internal, chỉ có trên máy hoặc chưa xác minh được visibility.** Dùng cùng workflow và cùng vị trí `management/<project>/` tại máy. Git bỏ qua nội dung và định danh của project. Nếu repo từng public chuyển sang private, bỏ khai báo chia sẻ và gỡ tài liệu khỏi index bằng `git rm -r --cached -- management/<project>/` để giữ file local. Rà riêng dữ liệu đã xuất hiện trong lịch sử.
+```text
+python -B engineering/custom/check_git_boundary.py --bind <project> <source-remote> --to <agis|source|đường-dẫn-checkout-đích>
+python -B engineering/custom/check_git_boundary.py --prepare <project>
+```
+
+- `--to agis` chọn repo AGIS; `--to source` chọn workspace sản phẩm và remote nguồn; đường dẫn chọn một repo khác. Dùng `--target-remote <tên>` nếu remote đích khác mặc định (`origin` cho AGIS hoặc repo khác). Với workspace nguồn ngoài AGIS, thêm `--source <đường-dẫn>` vào lệnh bind.
+- Mặc định áp dụng cho `SPEC.md`. Để chia sẻ tài liệu Markdown khác, dùng `--asset <tên-file.md>` cho cả hai lệnh. Chọn đích public cần thêm `--public` khi bind và rà **nội dung cụ thể được phép công khai**, kể cả tên project và link trong tài liệu. Với nguồn private, định danh remote nguồn nằm trong cấu hình Git local. Đối với đích private, checker xác minh đúng repo và visibility bằng `gh` (GitHub.com), `glab` (GitLab.com) hoặc `BITBUCKET_ACCESS_TOKEN` (Bitbucket.org). Nếu thiếu quyền xác minh thì giữ local.
+- **Sync và check-in commit:** cập nhật bản gốc, kiểm cấu trúc SPEC rồi chạy lại `--prepare` cho tài liệu đã chọn. Lệnh dùng cấu hình đã lưu trong `.git/config`, đối chiếu lại nguồn, repo/remote đích, URL push, nhánh và visibility. Với repo ngoài, lệnh chuẩn bị đúng file `management/<project>/<tên-file>` trong checkout đích. Nếu file đích có chỉnh sửa độc lập, đối chiếu hai bản trước khi tiếp tục. Với AGIS, lệnh mở tracking cho file đã duyệt. Các khai báo chia sẻ Markdown của repo nguồn public đã thiết lập trước đây tiếp tục dùng được.
+- **Đưa lên remote:** chỉ thực hiện khi có yêu cầu công bố. Rà diff và các commit sẽ được push, stage đúng tài liệu (và khai báo chia sẻ nếu đích là AGIS), commit trong repo đích rồi push đúng remote và nhánh đã xác minh. Kiểm lại đường dẫn và commit trên remote. Bind và prepare tự chúng không commit hay push.
+- Trên máy mới, xác lập lại binding local cho các đích riêng. Khi đổi đích đã công bố qua AGIS, thu hồi khai báo cũ và gỡ file khỏi index bằng `git rm --cached -- management/<project>/<tên-file>` trước khi bind đích ngoài. Bản đã công bố và lịch sử tại đích cũ cần được xử lý riêng nếu người dùng yêu cầu thu hồi.
 
 Mọi project đều giữ source, credential và dữ liệu vận hành ở workspace riêng. `management/CURRENT.md` là con trỏ phiên local. Khi cập nhật từ phiên bản từng track SPEC, sao lưu tài liệu local trước khi pull commit gỡ chúng khỏi index.
 

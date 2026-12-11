@@ -117,6 +117,104 @@ class PublicManagementTest(unittest.TestCase):
             self.git("add", "--", ".gitignore", self.document)
             self.assertEqual(check_git_boundary.main([]), 0)
 
+    def test_saved_destination_drives_later_updates(self):
+        # Real repositories, remotes and branches. Only provider metadata is simulated.
+        self.git("remote", "add", "origin", "https://github.com/example/workspace")
+        product = Path("projects/sample").resolve()
+        docs = Path("team-docs").resolve()
+        self.git("init", "-q", str(docs))
+        self.git("-C", str(docs), "remote", "add", "team", "https://github.com/example/docs")
+        main = check_git_boundary.main
+        for target, checkout, remote in (("source", product, "source"), (str(docs), docs, "team")):
+            with self.subTest(target=target), patch.object(check_git_boundary, "verify_destination") as verify:
+                args = ["--bind", "sample", "source", "--to", target, "--target-remote", remote]
+                self.assertEqual(main(args), 0)
+                url = self.git("-C", str(checkout), "remote", "get-url", remote).decode().strip()
+                verify.assert_called_with(url.removesuffix(".git"), False)
+                dst = checkout / self.document
+                self.assertFalse(dst.exists())
+                self.assertTrue(self.git("config", "--local", "--get", "agis-share.sample/SPEC.md.route"))
+                self.assertEqual(main(["--prepare", "sample"]), 0)
+                self.assertEqual(dst.read_bytes(), Path(self.document).read_bytes())
+                Path(self.document).write_text(f"Updated for {remote}.\n")
+                self.assertEqual(main(["--prepare", "sample"]), 0)
+                self.assertEqual(dst.read_bytes(), Path(self.document).read_bytes())
+                self.assertEqual(self.git("-C", str(checkout), "diff", "--cached"), b"")
+                self.assertEqual(self.git("ls-files", "--", "management"), b"")
+                dst.write_text("Independent edit")
+                self.assertEqual(main(["--prepare", "sample"]), 1)
+                self.assertEqual(dst.read_text(), "Independent edit")
+                self.git("-C", str(checkout), "remote", "set-url", "--push", remote, self.source_url + "-other")
+                self.assertEqual(main(["--prepare", "sample"]), 1)
+        self.assertFalse((docs / "management/sample/OTHER.md").exists())
+
+    def test_private_source_explicit_public_agis_asset(self):
+        self.git("remote", "add", "origin", "https://github.com/example/workspace")
+        main = check_git_boundary.main
+        args = ["--bind", "sample", "source", "--to", "agis"]
+        with patch.object(check_git_boundary, "is_public",
+                          side_effect=lambda url: url == "https://github.com/example/workspace"):
+            self.assertEqual(main(args), 1)
+            self.assertEqual(main([*args, "--public"]), 0)
+            self.assertEqual(main(["--prepare", "sample"]), 0)
+            other = Path("management/sample/internal.md")
+            other.write_text("Local")
+            self.git("add", ".")
+            self.assertEqual(self.git("ls-files", "--", "management").splitlines(), [self.document.encode()])
+            self.assertNotIn(self.source_url.encode(), self.git("show", ":.gitignore"))
+            self.assertEqual(main([]), 0)
+            self.git("add", "-f", "--", str(other))
+            self.assertEqual(main([]), 1)
+
+    def test_private_target_requires_positive_authenticated_identity_and_visibility(self):
+        for name, visibility in (("example/docs", "private"), ("else/docs", "private"),
+                                 ("example/docs", "public"), ("example/docs", None)):
+            metadata = json.dumps(dict(full_name=name, visibility=visibility)).encode()
+            with self.subTest(name=name, visibility=visibility), patch.object(
+                    check_git_boundary.subprocess, "check_output", return_value=metadata):
+                if name == "example/docs" and visibility == "private":
+                    check_git_boundary.verify_destination("https://github.com/example/docs", False)
+                else:
+                    with self.assertRaises(ValueError):
+                        check_git_boundary.verify_destination("https://github.com/example/docs", False)
+
+    def test_private_gitlab_and_bitbucket_require_provider_confirmation(self):
+        for visibility in ("private", "internal"):
+            data = {"path_with_namespace": "group/team/docs", "visibility": visibility}
+            with patch.object(check_git_boundary.subprocess, "check_output",
+                              return_value=json.dumps(data).encode()):
+                url = "https://gitlab.com/group/team/docs"
+                if visibility == "private":
+                    check_git_boundary.verify_destination(url, False)
+                else:
+                    with self.assertRaises(ValueError):
+                        check_git_boundary.verify_destination(url, False)
+        for private in (True, False):
+            with patch.dict(os.environ, {"BITBUCKET_ACCESS_TOKEN": "fixture"}), \
+                    patch.object(check_git_boundary, "HTTPSConnection") as conn:
+                response = conn.return_value.getresponse.return_value
+                response.status = 200
+                response.read.return_value = json.dumps({"full_name": "example/docs", "is_private": private}).encode()
+                url = "https://bitbucket.org/example/docs"
+                if private:
+                    check_git_boundary.verify_destination(url, False)
+                else:
+                    with self.assertRaises(ValueError):
+                        check_git_boundary.verify_destination(url, False)
+                conn.assert_called_once_with("api.bitbucket.org", timeout=10)
+
+    def test_destination_branch_or_visibility_change_blocks_preparation(self):
+        main = check_git_boundary.main
+        dest = Path("projects/sample") / self.document
+        with patch.object(check_git_boundary, "verify_destination"):
+            self.assertEqual(main(["--bind", "sample", "source", "--to", "source"]), 0)
+        with patch.object(check_git_boundary, "verify_destination", side_effect=ValueError("visibility changed")):
+            self.assertEqual(main(["--prepare", "sample"]), 1)
+        self.git("-C", "projects/sample", "switch", "--orphan", "different-branch")
+        with patch.object(check_git_boundary, "verify_destination"):
+            self.assertEqual(main(["--prepare", "sample"]), 1)
+        self.assertFalse(dest.exists())
+
     def test_visibility_requires_anonymous_metadata_for_the_same_repository(self):
         providers = [
             ("github.com", "full_name", "visibility", "public", "private"),

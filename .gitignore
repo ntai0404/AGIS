@@ -4,7 +4,7 @@
 !/.gitattributes
 !/AGENTS.md
 !/README.md
-# Project management stays ignored until its source repository is verified public.
+# Management stays local unless approved for publication to this repository.
 !/management/
 !/engineering/
 !/engineering/custom/check_onboarding.py
