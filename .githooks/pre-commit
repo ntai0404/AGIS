@@ -1,0 +1,2 @@
+#!/bin/sh
+exec python -B engineering/custom/check_git_boundary.py

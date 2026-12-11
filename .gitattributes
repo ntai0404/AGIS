@@ -1,0 +1,2 @@
+/engineering/pstack/** -text
+/.githooks/pre-commit text eol=lf

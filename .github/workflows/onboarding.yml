@@ -1,0 +1,13 @@
+name: Onboarding
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -B engineering/custom/check_git_boundary.py
+      - run: python -B engineering/custom/test_check_onboarding.py
+      - run: python -B engineering/custom/project-spec/check_spec_structure.py
