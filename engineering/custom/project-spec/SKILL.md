@@ -26,6 +26,6 @@ Xác định base/head và diff local theo workflow AGIS. Lần theo caller và 
 | Nhánh và tác động | So mặc định theo từng điểm vào, rồi so cả nhánh được chọn và nhánh bị bỏ qua. Với nhánh rủi ro mà có thể tái hiện offline, kiểm phản hồi, số lần gọi callee hoặc trạng thái dữ liệu trên fixture. Nếu chỉ đọc source, ghi đúng phạm vi bằng chứng. |
 | Độ phủ nghiệp vụ | Đối chiếu hai lượt riêng giữa Feature Map với registry/route/CLI và với routing skill/playbook. Xác nhận luồng nào đọc, soạn, ghi hoặc gửi và luồng nào cần người dùng duyệt. |
 | Cấu trúc tài liệu | Từ gốc AGIS, chạy `python -B engineering/custom/project-spec/check_spec_structure.py`. CI dùng cùng lệnh. Mỗi năng lực có một heading ID và đủ bốn trường theo mẫu. Bảng Feature Map có thể dùng làm mục lục hoặc liệt kê biến thể trong một năng lực. |
-| Bàn giao local | Khi onboarding hoặc check-in commit, lưu SPEC trong `management/<project>/` tại máy. Chạy kiểm tra cấu trúc trên SPEC local. Trước khi commit AGIS, chạy `python -B engineering/custom/check_git_boundary.py` để kiểm tra index. |
+| Bàn giao SPEC | Khi onboarding hoặc check-in commit, lưu SPEC ở `management/<project>/` và kiểm cấu trúc. Với repo nguồn public, chia sẻ phần đặc tả có thể đối chiếu từ nguồn công khai theo [ranh giới Git](../../../README.md#phạm-vi-git-của-agis). Với repo private, internal hoặc chưa xác minh, giữ SPEC local. |
 
 Kiểm sơ đồ, cây source và link sau đối chiếu. Đưa phần chưa xác nhận vào mục giới hạn. Giữ credential và dữ liệu riêng tại workspace sản phẩm.

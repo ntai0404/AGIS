@@ -4,7 +4,8 @@
 !/.gitattributes
 !/AGENTS.md
 !/README.md
-/management/
+# Project management stays ignored until its source repository is verified public.
+!/management/
 !/engineering/
 !/engineering/custom/check_onboarding.py
 !/engineering/custom/test_check_onboarding.py
@@ -33,3 +34,7 @@
 *.key
 *.p12
 *.pfx
+
+# public-management webex-agent https://github.com/ntai0404/webex-agent
+!/management/webex-agent/
+!/management/webex-agent/*.md

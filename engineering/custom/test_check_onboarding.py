@@ -1,3 +1,4 @@
+import json
 import os
 import subprocess
 import sqlite3
@@ -7,7 +8,21 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+import check_git_boundary
 from check_onboarding import copy_workspace, fingerprint, verify, verify_baseline
+
+
+def install_base_ignore(directory: Path) -> None:
+    # Exercise the production rules with only the synthetic source bindings in this test.
+    path = Path(__file__).resolve().parents[2] / ".gitignore"
+    lines = iter(path.read_bytes().splitlines(keepends=True))
+    with (directory / ".gitignore").open("wb") as stream:
+        for line in lines:
+            if line.startswith(b"# public-management "):
+                next(lines)
+                next(lines)
+            else:
+                stream.write(line)
 
 
 def directory_link(link: Path, target: Path) -> None:
@@ -23,6 +38,158 @@ def directory_link(link: Path, target: Path) -> None:
         link.symlink_to(target, target_is_directory=True)
 
 
+class PublicManagementTest(unittest.TestCase):
+    source_url = "https://github.com/example/public-product"
+    document = "management/sample/SPEC.md"
+
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.addCleanup(os.chdir, Path.cwd())
+        os.chdir(directory.name)
+        self.git("init", "-q")
+        install_base_ignore(Path.cwd())
+        self.git("add", ".gitignore")
+        self.git("init", "-q", "projects/sample")
+        self.git("-C", "projects/sample", "remote", "add", "source", self.source_url + ".git")
+        Path(self.document).parent.mkdir(parents=True)
+        Path(self.document).write_text("Shared feature description.\n", encoding="utf-8")
+
+    def git(self, *args):
+        return subprocess.check_output(["git", *args])
+
+    def share(self):
+        return check_git_boundary.main(["--share", "sample", "source"])
+
+    def test_public_documents_follow_the_verified_repo_with_or_without_checkout(self):
+        with patch.object(check_git_boundary, "is_public", side_effect=lambda url: url == self.source_url):
+            self.assertEqual(self.share(), 0)
+            rules = Path(".gitignore").read_bytes()
+            self.assertEqual(self.share(), 0)
+            self.assertEqual(rules, Path(".gitignore").read_bytes())
+            self.git("add", ".")
+            self.assertEqual(self.git("ls-files", "--", "management").splitlines(),
+                             [self.document.encode()])
+            self.assertEqual(check_git_boundary.main([]), 0)
+
+            for name in ("management/sample/records/vault.db", "management/other/SPEC.md"):
+                with self.subTest(name=name):
+                    path = Path(name)
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(b"private fixture")
+                    self.git("add", "-f", "--", name)
+                    self.assertEqual(check_git_boundary.main([]), 1)
+                    self.git("rm", "-q", "--cached", "--", name)
+
+            self.git("-C", "projects/sample", "remote", "set-url", "source",
+                     "https://github.com/example/another-product.git")
+            self.assertEqual(check_git_boundary.main([]), 1)
+            Path("projects/sample").rename("detached-product")
+            self.assertEqual(check_git_boundary.main([]), 0)
+        with patch.object(check_git_boundary, "is_public", return_value=False):
+            self.assertEqual(check_git_boundary.main([]), 1)
+
+    def test_unverified_source_leaves_rules_and_private_files_local(self):
+        original = Path(".gitignore").read_bytes()
+        with patch.object(check_git_boundary, "is_public", return_value=False):
+            self.assertEqual(self.share(), 1)
+            self.assertEqual(Path(".gitignore").read_bytes(), original)
+            self.git("add", ".")
+            self.assertEqual(self.git("ls-files", "--", "management", "projects"), b"")
+            self.assertTrue(Path(self.document).is_file())
+
+    def test_unstaged_public_declaration_cannot_authorize_a_staged_document(self):
+        with patch.object(check_git_boundary, "is_public", return_value=True):
+            self.assertEqual(self.share(), 0)
+            self.git("add", "--", self.document)
+            self.assertEqual(check_git_boundary.main([]), 1)
+            self.git("add", ".gitignore")
+            self.assertEqual(check_git_boundary.main([]), 0)
+
+    def test_external_operating_workspace_with_ssh_remote(self):
+        source = Path("detached-product").resolve()
+        Path("projects/sample").rename(source)
+        self.git("-C", str(source), "remote", "set-url", "source",
+                 "git@github.com:example/public-product.git")
+        with patch.object(check_git_boundary, "is_public", side_effect=lambda url: url == self.source_url):
+            self.assertEqual(check_git_boundary.main([
+                "--share", "sample", "source", "--source", str(source)]), 0)
+            self.git("add", "--", ".gitignore", self.document)
+            self.assertEqual(check_git_boundary.main([]), 0)
+
+    def test_visibility_requires_anonymous_metadata_for_the_same_repository(self):
+        providers = [
+            ("github.com", "full_name", "visibility", "public", "private"),
+            ("gitlab.com", "path_with_namespace", "visibility", "public", "internal"),
+            ("bitbucket.org", "full_name", "is_private", False, True),
+        ]
+        repo = "example/public-product"
+        for host, identity, visibility, public, private in providers:
+            valid = {identity: repo, visibility: public}
+            for status, data, expected in [
+                (200, valid, True),
+                (200, {**valid, visibility: private}, False),
+                (200, {**valid, identity: "another/product"}, False),
+                (200, {identity: repo}, False),
+                (404, valid, False),
+                (302, valid, False),
+            ]:
+                with self.subTest(host=host, status=status, data=data), \
+                        patch.object(check_git_boundary, "HTTPSConnection") as connection:
+                    client = connection.return_value
+                    response = client.getresponse.return_value
+                    response.status = status
+                    response.read.return_value = json.dumps(data).encode()
+                    self.assertEqual(check_git_boundary.is_public(f"https://{host}/{repo}"), expected)
+                    self.assertEqual(client.request.call_args.args[0], "GET")
+                    headers = {key.lower() for key in client.request.call_args.kwargs["headers"]}
+                    self.assertFalse({"authorization", "cookie", "private-token"} & headers)
+
+    def test_github_git_fallback_only_on_rate_limit(self):
+        repo = "example/public-product"
+        # A successful Git advertisement must never override a private API result.
+        for status, remaining, retry in [(403, "0", True), (429, None, True),
+                                         (403, "10", False), (404, None, False),
+                                         (200, None, False)]:
+            with self.subTest(status=status, remaining=remaining), \
+                    patch.object(check_git_boundary, "HTTPSConnection") as connection, \
+                    patch.object(check_git_boundary, "github_public_git", return_value=True) as fallback:
+                response = connection.return_value.getresponse.return_value
+                response.status = status
+                response.getheader.return_value = remaining
+                response.read.return_value = json.dumps({"full_name": repo, "visibility": "private"}).encode()
+                self.assertEqual(check_git_boundary.is_public(self.source_url), retry)
+                if retry:
+                    fallback.assert_called_once_with(repo)
+                else:
+                    fallback.assert_not_called()
+
+    def test_github_git_fallback_requires_anonymous_upload_pack_advertisement(self):
+        repo = "example/public-product"
+        mime = "application/x-git-upload-pack-advertisement"
+        header = b"001e# service=git-upload-pack\n0000"
+        for status, content_type, data, expected in [
+            (200, mime, header, True),
+            (200, "text/html", header, False),
+            (200, mime, b"<html>Sign in</html>", False),
+            (200, mime, header[:-4], False),
+            (401, mime, header, False),
+            (302, mime, header, False),
+        ]:
+            with self.subTest(status=status, content_type=content_type, data=data), \
+                    patch.object(check_git_boundary, "HTTPSConnection") as connection:
+                client = connection.return_value
+                response = client.getresponse.return_value
+                response.status = status
+                response.getheader.return_value = content_type
+                response.read.return_value = data
+                self.assertEqual(check_git_boundary.github_public_git(repo), expected)
+                self.assertEqual(client.request.call_args.args[:2],
+                                 ("GET", "/example/public-product.git/info/refs?service=git-upload-pack"))
+                headers = {key.lower() for key in client.request.call_args.kwargs.get("headers", {})}
+                self.assertFalse({"authorization", "cookie"} & headers)
+
+
 class OnboardingTest(unittest.TestCase):
     def test_parent_git_keeps_product_assets_local(self):
         root = Path(__file__).resolve().parents[2]
@@ -30,7 +197,7 @@ class OnboardingTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)
             subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
-            (repo / ".gitignore").write_bytes((root / ".gitignore").read_bytes())
+            install_base_ignore(repo)
             assets = ["management/example/SPEC.md", "management/CURRENT.md",
                       "projects/example/records/vault.db"]
             for name in [*assets, "projects/.gitkeep", "README.md"]:

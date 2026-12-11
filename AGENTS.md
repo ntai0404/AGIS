@@ -25,7 +25,7 @@ Khi người dùng yêu cầu setup hoặc sync project, lấy nguồn từ link
 
 | Quy tắc | Kiểm tra khi onboarding hoặc xác minh lại bản sao workspace |
 |---|---|
-| SPEC, handoff và mọi dữ liệu theo project thuộc phạm vi local, cả khi onboarding hoặc check-in commit. | Trước khi commit Git mẹ, chạy `python -B engineering/custom/check_git_boundary.py`. Rà diff của file dùng chung để phát hiện dữ liệu sản phẩm bị chép sang đường dẫn cho phép. |
+| Visibility của repo nguồn quyết định phạm vi chia sẻ management khi onboarding và check-in commit. Repo public chia sẻ tài liệu quản lý với team. Repo private, internal hoặc chưa xác minh giữ local. | Xác định đúng remote gắn với project, thực hiện [quy trình chia sẻ management](README.md#phạm-vi-git-của-agis), rà nội dung staged và chạy `python -B engineering/custom/check_git_boundary.py`. |
 | Project trong AGIS là bản sao vật lý có Git, dữ liệu, cấu hình và context native độc lập với workspace nguồn. | Dùng `check_onboarding.py --copy <project> <nguồn>` để tiếp nhận, `check_onboarding.py <project>` để xác minh bản sao, và `check_onboarding.py <project> <nguồn>` để đối chiếu. Kiểm riêng các phụ thuộc runtime và credential của bản AGIS. |
 
 Khi onboarding, **mặc định ưu tiên workspace đang dùng trên thiết bị** nếu source khác bản clone từ Git, kể cả khi clone có commit mới hơn. Đối chiếu remote, HEAD, diff staged/unstaged, file untracked và tài sản local trước khi chọn. Dùng bản Git làm mốc so sánh. Giữ nguyên code, cấu hình và dữ liệu tại nơi đang dùng. Xem [hai workflow onboarding và check-in](README.md#workflow-onboarding-và-check-in).

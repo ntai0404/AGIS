@@ -81,6 +81,11 @@ Khi đồng bộ, lấy commit mới của `main` từ repo nguồn và thay to�
 
 ## Phạm vi Git của AGIS
 
-Git mẹ chỉ công bố phương pháp, template, công cụ Engineering và cấu hình dùng chung. Khi onboarding và check-in commit, tạo hoặc cập nhật tài sản riêng trong `management/<project>/` trên máy. Bản clone mới tạo `management/` khi cần. Trước khi cập nhật từ phiên bản từng track SPEC, sao lưu các SPEC local ra vị trí riêng vì Git có thể xóa bản tracked khi pull.
+Git mẹ công bố Engineering dùng chung và tài liệu quản lý của các project có repo nguồn public. Khi onboarding, agent xác định đúng remote gắn với sản phẩm, kể cả khi remote đó có tên khác `origin`. Checker hỗ trợ GitHub.com, GitLab.com và Bitbucket.org. Với host khác, tài liệu ở local cho đến khi có cách xác minh visibility của nguồn.
+
+- **Repo public.** Chạy `python -B engineering/custom/check_git_boundary.py --share <project> <remote>` từ gốc AGIS. Với checkout nguồn nằm ngoài AGIS, thêm `--source "<thư-mục-checkout>"`. Sau khi xác minh, stage thay đổi `.gitignore` cùng các tài liệu Markdown dành cho team nằm trực tiếp ở `management/<project>/`. Khi check-in commit, rà diff tài liệu và đối chiếu thông tin định công bố với repo nguồn public. Giữ nội dung dành riêng cho máy, khách hàng hoặc công việc chưa công bố ở thư mục con local.
+- **Repo private, internal, chỉ có trên máy hoặc chưa xác minh được visibility.** Dùng cùng workflow và cùng vị trí `management/<project>/` tại máy. Git bỏ qua nội dung và định danh của project. Nếu repo từng public chuyển sang private, bỏ khai báo chia sẻ và gỡ tài liệu khỏi index bằng `git rm -r --cached -- management/<project>/` để giữ file local. Rà riêng dữ liệu đã xuất hiện trong lịch sử.
+
+Mọi project đều giữ source, credential và dữ liệu vận hành ở workspace riêng. `management/CURRENT.md` là con trỏ phiên local. Khi cập nhật từ phiên bản từng track SPEC, sao lưu tài liệu local trước khi pull commit gỡ chúng khỏi index.
 
 Sau khi clone, bật kiểm tra trước commit bằng `git config --local core.hooksPath .githooks`. Nếu repo đã dùng hook riêng, gọi `python -B engineering/custom/check_git_boundary.py` trong hook hiện có. Công cụ kiểm toàn bộ index, kể cả file đã force-add. CI chạy cùng phép kiểm. Trước khi commit, rà nội dung staged ở các đường dẫn dùng chung để tránh chép thông tin riêng vào tài liệu hoặc fixture.
