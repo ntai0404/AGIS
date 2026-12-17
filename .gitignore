@@ -38,3 +38,7 @@
 # public-management webex-agent https://github.com/ntai0404/webex-agent
 !/management/webex-agent/
 !/management/webex-agent/*.md
+
+# shared-management-file genai-video SPEC.md
+!/management/genai-video/
+!/management/genai-video/SPEC.md
