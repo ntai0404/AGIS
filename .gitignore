@@ -20,6 +20,10 @@
 !/engineering/adapters/
 !/engineering/adapters/.gitkeep
 !/engineering/custom/
+!/engineering/custom/kiro-spec/
+!/engineering/custom/kiro-spec/SKILL.md
+!/engineering/custom/kiro-spec/agents/
+!/engineering/custom/kiro-spec/agents/openai.yaml
 !/engineering/custom/project-spec/
 !/engineering/custom/project-spec/SKILL.md
 !/engineering/custom/project-spec/SPEC.template.md

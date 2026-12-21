@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kiro Spec"
+  short_description: "Giao việc và kiểm chứng spec qua Kiro CLI"
+  default_prompt: "Use $kiro-spec to review this project spec and verify the findings against local files."
