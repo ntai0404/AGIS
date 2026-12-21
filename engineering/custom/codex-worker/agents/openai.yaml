@@ -1,0 +1,7 @@
+interface:
+  display_name: "Codex Worker"
+  short_description: "Giao một việc cụ thể cho GPT qua Codex và kiểm tra kết quả"
+  default_prompt: "Dùng $codex-worker để chuẩn hóa danh sách tôi cung cấp, loại mục trùng và kiểm tra lại số lượng."
+
+policy:
+  allow_implicit_invocation: false

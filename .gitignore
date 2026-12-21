@@ -20,6 +20,13 @@
 !/engineering/adapters/
 !/engineering/adapters/.gitkeep
 !/engineering/custom/
+!/engineering/custom/codex-worker/
+!/engineering/custom/codex-worker/SKILL.md
+!/engineering/custom/codex-worker/agents/
+!/engineering/custom/codex-worker/agents/openai.yaml
+!/engineering/custom/codex-worker/scripts/
+!/engineering/custom/codex-worker/scripts/run_worker.py
+!/engineering/custom/codex-worker/scripts/test_worker.py
 !/engineering/custom/kiro-spec/
 !/engineering/custom/kiro-spec/SKILL.md
 !/engineering/custom/kiro-spec/agents/

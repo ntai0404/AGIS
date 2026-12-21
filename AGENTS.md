@@ -2,6 +2,8 @@
 
 Khi người dùng yêu cầu giao việc hoặc review spec bằng Kiro, dùng [kiro-spec](engineering/custom/kiro-spec/SKILL.md) từ đúng workspace project. Codex kiểm chứng kết quả trước khi áp dụng.
 
+Khi người dùng yêu cầu rõ giao một việc cho GPT qua Codex hoặc gọi `$codex-worker`, dùng [codex-worker](engineering/custom/codex-worker/SKILL.md) tại đúng workspace. Agent chính kiểm tra lại kết quả sau khi hoàn tất. Không tự gọi worker cho yêu cầu thông thường.
+
 ## Yêu cầu nghiệp vụ đã rõ
 
 Khi yêu cầu xác định được sản phẩm và công việc, vào thẳng workspace tương ứng dưới `projects/`. Dùng thư mục đó làm working directory, đọc `AGENTS.md` native nếu chưa được nạp và theo đúng điểm vào, thứ tự gọi tool, điều kiện fallback và giới hạn thao tác do project quy định. Agent tự tìm điểm vào. Check-in hoặc đồng bộ tin nhắn của sản phẩm đi theo luồng này. Chỉ mở handoff, SPEC hay chạy kiểm tra onboarding khi chính tác vụ cần đến.
