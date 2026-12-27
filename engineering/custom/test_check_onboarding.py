@@ -18,7 +18,7 @@ def install_base_ignore(directory: Path) -> None:
     lines = iter(path.read_bytes().splitlines(keepends=True))
     with (directory / ".gitignore").open("wb") as stream:
         for line in lines:
-            if line.startswith(b"# public-management "):
+            if line.startswith((b"# public-management ", b"# shared-management-file ")):
                 next(lines)
                 next(lines)
             else:
@@ -116,6 +116,36 @@ class PublicManagementTest(unittest.TestCase):
                 "--share", "sample", "source", "--source", str(source)]), 0)
             self.git("add", "--", ".gitignore", self.document)
             self.assertEqual(check_git_boundary.main([]), 0)
+
+    def test_unshare_revokes_public_agis_asset_and_keeps_local_file(self):
+        self.git("remote", "add", "origin", "https://github.com/example/workspace")
+        main = check_git_boundary.main
+        with patch.object(check_git_boundary, "is_public",
+                          side_effect=lambda url: url == "https://github.com/example/workspace"):
+            self.assertEqual(main(["--bind", "sample", "source", "--to", "agis", "--public"]), 0)
+            self.assertEqual(main(["--prepare", "sample"]), 0)
+            self.git("add", "--", ".gitignore", self.document)
+            self.assertEqual(main([]), 0)
+            self.assertEqual(main(["--unshare", "sample"]), 0)
+            self.git("add", "--", ".gitignore")
+            self.assertEqual(main([]), 0)
+            self.assertEqual(self.git("ls-files", "--", "management"), b"")
+            self.assertEqual(Path(self.document).read_text(encoding="utf-8"), "Shared feature description.\n")
+            self.assertIsNone(check_git_boundary.saved_route("sample", "SPEC.md"))
+        # Legacy --share declaration is also cleanly revoked by --unshare.
+        with patch.object(check_git_boundary, "is_public", side_effect=lambda url: url == self.source_url):
+            self.assertEqual(self.share(), 0)
+            self.git("add", "--", ".gitignore", self.document)
+            self.assertEqual(main([]), 0)
+        self.assertEqual(main(["--unshare", "sample"]), 0)
+        self.git("add", "--", ".gitignore")
+        self.assertEqual(main([]), 0)
+        self.assertEqual(self.git("ls-files", "--", "management"), b"")
+        self.assertTrue(Path(self.document).is_file())
+
+        # After unshare, switching to a private external destination succeeds cleanly.
+        with patch.object(check_git_boundary, "verify_destination"):
+            self.assertEqual(main(["--bind", "sample", "source", "--to", "source"]), 0)
 
     def test_saved_destination_drives_later_updates(self):
         # Real repositories, remotes and branches. Only provider metadata is simulated.

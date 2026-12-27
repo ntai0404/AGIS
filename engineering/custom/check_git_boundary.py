@@ -287,9 +287,19 @@ def prepare(slug, asset):
 
 def remotes(source):
     if (not source.is_dir() or is_directory_link(source)
-            or not (source / ".git").is_dir() or is_directory_link(source / ".git")
-            or Path(os.fsdecode(git("-C", source, "rev-parse", "--show-toplevel")).strip()).resolve()
-            != source.resolve()):
+            or not (source / ".git").is_dir() or is_directory_link(source / ".git")):
+        raise ValueError("Select the root of the operating product repository.")
+    probe = subprocess.run(["git", "-C", str(source), "rev-parse", "--show-toplevel"],
+                           capture_output=True, text=True, check=False)
+    if probe.returncode != 0:
+        if "dubious ownership" in (probe.stderr or "").lower():
+            resolved = source.resolve().as_posix()
+            raise ValueError(
+                f"Git rejected {source} due to dubious ownership. "
+                f"Run: git config --global --add safe.directory '{resolved}'"
+            )
+        raise ValueError("Select the root of the operating product repository.")
+    if Path(probe.stdout.strip()).resolve() != source.resolve():
         raise ValueError("Select the root of the operating product repository.")
     result = {}
     for name in git("-C", source, "remote").decode().splitlines():
@@ -326,6 +336,48 @@ def share(slug, remote, source):
     block = newline.join(line.encode() for line in sharing_rules(slug, url))
     with path.open("ab") as stream:
         stream.write(newline + block + newline)
+
+
+def unshare(slug, asset):
+    key = document_key(slug, asset)
+    path = Path(".gitignore")
+    raw = path.read_bytes()
+    newline = "\r\n" if b"\r\n" in raw else "\n"
+    lines = raw.decode("utf-8").splitlines()
+    target_file = file_rules(slug, asset)
+    legacy = declarations("\n".join(lines)).get(slug.lower())
+    target_legacy = sharing_rules(*legacy) if legacy and legacy[0] == slug else None
+    removed_legacy = False
+    kept = []
+    index = 0
+    while index < len(lines):
+        if lines[index:index + 3] == target_file:
+            if kept and kept[-1] == "":
+                kept.pop()
+            index += 3
+            continue
+        if target_legacy and lines[index:index + 3] == target_legacy:
+            if kept and kept[-1] == "":
+                kept.pop()
+            removed_legacy = True
+            index += 3
+            continue
+        kept.append(lines[index])
+        index += 1
+    while kept and kept[-1] == "":
+        kept.pop()
+    updated = (newline.join(kept) + (newline if raw.endswith((b"\n", b"\r\n")) else "")).encode("utf-8")
+    if updated != raw:
+        path.write_bytes(updated)
+    if removed_legacy:
+        git("rm", "-q", "--cached", "--ignore-unmatch", "-r", "--", f"management/{slug}/")
+    else:
+        git("rm", "-q", "--cached", "--ignore-unmatch", "--", f"management/{slug}/{asset}")
+    result = subprocess.run(["git", "config", "--local", "--unset", key],
+                            capture_output=True, check=False)
+    if result.returncode not in (0, 5):
+        result.check_returncode()
+    print(f"Unshared management/{slug}/{asset} from AGIS (kept local). Stage .gitignore before committing.")
 
 
 def check_index():
@@ -370,6 +422,7 @@ def main(argv=None):
     action.add_argument("--share", nargs=2, metavar=("PROJECT", "REMOTE"))
     action.add_argument("--bind", nargs=2, metavar=("PROJECT", "SOURCE_REMOTE"))
     action.add_argument("--prepare", metavar="PROJECT")
+    action.add_argument("--unshare", metavar="PROJECT")
     parser.add_argument("--source", type=Path, help="operating checkout when the project is outside AGIS")
     parser.add_argument("--to", help="agis, source, or the chosen destination checkout")
     parser.add_argument("--target-remote")
@@ -391,8 +444,13 @@ def main(argv=None):
                 parser.error("--prepare uses the configured source")
             prepare(args.prepare, args.asset)
             return 0
+        if args.unshare:
+            if args.source:
+                parser.error("--unshare does not take --source")
+            unshare(args.unshare, args.asset)
+            return 0
         if args.asset != "SPEC.md":
-            parser.error("--asset requires --bind or --prepare")
+            parser.error("--asset requires --bind, --prepare, or --unshare")
         if args.share:
             share(*args.share, args.source)
             return 0

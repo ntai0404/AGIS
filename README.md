@@ -86,13 +86,14 @@ Bản quản lý gốc nằm ở `management/<project>/` trên máy. Khi onboard
 ```text
 python -B engineering/custom/check_git_boundary.py --bind <project> <source-remote> --to <agis|source|đường-dẫn-checkout-đích>
 python -B engineering/custom/check_git_boundary.py --prepare <project>
+python -B engineering/custom/check_git_boundary.py --unshare <project>
 ```
 
 - `--to agis` chọn repo AGIS; `--to source` chọn workspace sản phẩm và remote nguồn; đường dẫn chọn một repo khác. Dùng `--target-remote <tên>` nếu remote đích khác mặc định (`origin` cho AGIS hoặc repo khác). Với workspace nguồn ngoài AGIS, thêm `--source <đường-dẫn>` vào lệnh bind.
 - Mặc định áp dụng cho `SPEC.md`. Để chia sẻ tài liệu Markdown khác, dùng `--asset <tên-file.md>` cho cả hai lệnh. Chọn đích public cần thêm `--public` khi bind và rà **nội dung cụ thể được phép công khai**, kể cả tên project và link trong tài liệu. Với nguồn private, định danh remote nguồn nằm trong cấu hình Git local. Đối với đích private, checker xác minh đúng repo và visibility bằng `gh` (GitHub.com), `glab` (GitLab.com) hoặc `BITBUCKET_ACCESS_TOKEN` (Bitbucket.org). Nếu thiếu quyền xác minh thì giữ local.
 - **Sync và check-in commit:** cập nhật bản gốc, kiểm cấu trúc SPEC rồi chạy lại `--prepare` cho tài liệu đã chọn. Lệnh dùng cấu hình đã lưu trong `.git/config`, đối chiếu lại nguồn, repo/remote đích, URL push, nhánh và visibility. Với repo ngoài, lệnh chuẩn bị đúng file `management/<project>/<tên-file>` trong checkout đích. Nếu file đích có chỉnh sửa độc lập, đối chiếu hai bản trước khi tiếp tục. Với AGIS, lệnh mở tracking cho file đã duyệt. Các khai báo chia sẻ Markdown của repo nguồn public đã thiết lập trước đây tiếp tục dùng được.
 - **Đưa lên remote:** chỉ thực hiện khi có yêu cầu công bố. Rà diff và các commit sẽ được push, stage đúng tài liệu (và khai báo chia sẻ nếu đích là AGIS), commit trong repo đích rồi push đúng remote và nhánh đã xác minh. Kiểm lại đường dẫn và commit trên remote. Bind và prepare tự chúng không commit hay push.
-- Trên máy mới, xác lập lại binding local cho các đích riêng. Khi đổi đích đã công bố qua AGIS, thu hồi khai báo cũ và gỡ file khỏi index bằng `git rm --cached -- management/<project>/<tên-file>` trước khi bind đích ngoài. Bản đã công bố và lịch sử tại đích cũ cần được xử lý riêng nếu người dùng yêu cầu thu hồi.
+- Trên máy mới, xác lập lại binding local cho các đích riêng. Khi chuyển repo nguồn sang Private hoặc ngừng công bố tài liệu qua AGIS Public, chạy `python -B engineering/custom/check_git_boundary.py --unshare <project>` (thêm `--asset <tên-file.md>` nếu không phải `SPEC.md`): lệnh tự gỡ khai báo trong `.gitignore`, chạy `git rm --cached` (giữ nguyên file gốc trên máy) và xóa route cũ trong `.git/config`, sẵn sàng stage `.gitignore` để commit hoặc `--bind` sang đích private mới. Bản đã công bố trong lịch sử cũ tại đích cũ chỉ xử lý riêng nếu người dùng yêu cầu thu hồi.
 
 Mọi project đều giữ source, credential và dữ liệu vận hành ở workspace riêng. `management/CURRENT.md` là con trỏ phiên local. Khi cập nhật từ phiên bản từng track SPEC, sao lưu tài liệu local trước khi pull commit gỡ chúng khỏi index.
 
