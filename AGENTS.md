@@ -4,6 +4,8 @@ Khi người dùng yêu cầu giao việc hoặc review spec bằng Kiro, dùng 
 
 Khi người dùng yêu cầu rõ giao một việc cho GPT qua Codex hoặc gọi `$codex-worker`, dùng [codex-worker](engineering/custom/codex-worker/SKILL.md) tại đúng workspace. Agent chính kiểm tra lại kết quả sau khi hoàn tất. Không tự gọi worker cho yêu cầu thông thường.
 
+Khi cần chạy tác vụ GPU/CPU từ xa trên Google Colab qua `google-colab-cli` (kể cả chạy song song hoặc xoay nhiều tài khoản Acc 1..N), dùng [colab-gpu](engineering/custom/colab-gpu/SKILL.md). Luôn tắt phiên bằng `colab stop` khi xong.
+
 ## Yêu cầu nghiệp vụ đã rõ
 
 Khi yêu cầu xác định được sản phẩm và công việc, vào thẳng workspace tương ứng dưới `projects/`. Dùng thư mục đó làm working directory, đọc `AGENTS.md` native nếu chưa được nạp và theo đúng điểm vào, thứ tự gọi tool, điều kiện fallback và giới hạn thao tác do project quy định. Agent tự tìm điểm vào. Check-in hoặc đồng bộ tin nhắn của sản phẩm đi theo luồng này. Chỉ mở handoff, SPEC hay chạy kiểm tra onboarding khi chính tác vụ cần đến.

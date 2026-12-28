@@ -1,0 +1,4 @@
+interface:
+  display_name: "Colab GPU Operator"
+  short_description: "Chạy GPU/CPU từ xa trên Google Colab qua google-colab-cli và xoay nhiều tài khoản song song"
+  default_prompt: "Dùng $colab-gpu để kiểm tra tài khoản Colab khả dụng, chạy tác vụ trên GPU T4 và tắt phiên sạch khi hoàn tất."

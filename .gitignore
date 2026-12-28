@@ -27,6 +27,10 @@
 !/engineering/custom/codex-worker/scripts/
 !/engineering/custom/codex-worker/scripts/run_worker.py
 !/engineering/custom/codex-worker/scripts/test_worker.py
+!/engineering/custom/colab-gpu/
+!/engineering/custom/colab-gpu/SKILL.md
+!/engineering/custom/colab-gpu/agents/
+!/engineering/custom/colab-gpu/agents/openai.yaml
 !/engineering/custom/kiro-spec/
 !/engineering/custom/kiro-spec/SKILL.md
 !/engineering/custom/kiro-spec/agents/
