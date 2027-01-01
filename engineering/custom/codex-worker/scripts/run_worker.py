@@ -284,17 +284,58 @@ def main():
         choices=("read-only", "workspace-write", "danger-full-access"),
         help="Codex sandbox mode. Defaults to workspace-write.",
     )
+    parser.add_argument("--prompt", help="Direct UTF-8 prompt string (avoids stdin blocking).")
+    parser.add_argument("--prompt-file", type=Path, help="Read UTF-8 prompt or JSON task from file (avoids stdin/quoting issues).")
+    parser.add_argument("--check", action="store_true", help="Probe Codex CLI binary, model, effort, and built-in skills without reading stdin.")
     parser.add_argument("--run", action="store_true", help="Send the prompt. Without this flag, validate only.")
     args = parser.parse_args()
-    if sys.stdin.isatty():
-        raise WorkerError("Pipe a UTF-8 prompt or JSON task through stdin.")
     cwd = (args.cwd or Path.cwd()).resolve()
     if not cwd.is_dir():
         raise WorkerError(f"Working directory does not exist: {cwd}")
-    prompt = read_prompt(sys.stdin.buffer.read())
+    if args.prompt is not None and args.prompt_file is not None:
+        raise WorkerError("Specify at most one of --prompt and --prompt-file.")
+
     model = choose_model(args.model)
     effort, effort_explicit = choose_effort(args.effort)
-    reply = {"status": "ready", "model": model, "effort": effort, "cwd": str(cwd), "sandbox": args.sandbox}
+    home = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
+    has_imagegen = (home / "skills" / ".system" / "imagegen" / "SKILL.md").is_file()
+
+    # Probe mode (when --check is set, or when --run is omitted and no prompt is supplied via flags):
+    # NEVER read from sys.stdin here because non-TTY subprocess pipes (like agent tool runners)
+    # often keep stdin open without EOF, which would hang bare probe calls indefinitely.
+    if args.check or (not args.run and args.prompt is None and args.prompt_file is None):
+        cli_path = find_cli()
+        reply = {
+            "status": "ready",
+            "cli": cli_path,
+            "model": model,
+            "effort": effort,
+            "cwd": str(cwd),
+            "sandbox": args.sandbox,
+            "capabilities": {"builtin_imagegen": has_imagegen},
+        }
+        sys.stdout.buffer.write((json.dumps(reply, ensure_ascii=False) + "\n").encode("utf-8"))
+        return
+
+    if args.prompt is not None:
+        prompt = read_prompt(args.prompt.encode("utf-8"))
+    elif args.prompt_file is not None:
+        if not args.prompt_file.is_file():
+            raise WorkerError(f"Prompt file does not exist: {args.prompt_file}")
+        prompt = read_prompt(args.prompt_file.read_bytes())
+    else:
+        if sys.stdin.isatty():
+            raise WorkerError("Provide --prompt, --prompt-file, or pipe a UTF-8 prompt through stdin.")
+        prompt = read_prompt(sys.stdin.buffer.read())
+
+    reply = {
+        "status": "ready",
+        "model": model,
+        "effort": effort,
+        "cwd": str(cwd),
+        "sandbox": args.sandbox,
+        "capabilities": {"builtin_imagegen": has_imagegen},
+    }
     if args.run:
         reply.update(status="completed", result=invoke(model, prompt, cwd, args.sandbox,
                                                        effort=effort if effort_explicit else None))

@@ -1,45 +1,63 @@
 ---
 name: codex-worker
-description: Giao việc cho GPT qua Codex CLI cục bộ khi người dùng yêu cầu rõ. Chạy trực tiếp `codex exec` ở chế độ `workspace-write` trong thư mục làm việc đích với đầy đủ cấu hình, công cụ và MCP của Codex trên máy.
+description: Giao việc cho GPT qua Codex CLI cục bộ khi người dùng yêu cầu rõ, hoặc dùng làm worker dự phòng khi công cụ của agent chính chạm giới hạn quota (ví dụ HTTP 429 `image-generator` → chuyển sang built-in `image_gen` + `view_image` của Codex). Hỗ trợ `--check`, `--prompt-file`, `--prompt` không treo stdin.
 ---
 
 # Codex Worker
 
-Chỉ dùng khi người dùng yêu cầu rõ giao việc cho Codex/GPT hoặc gọi `$codex-worker`.
+Dùng skill này trong 2 trường hợp:
+1. Người dùng yêu cầu rõ giao một việc cho GPT qua Codex hoặc gọi `$codex-worker`.
+2. **Phối hợp / Dự phòng quota đa phương tiện:** Khi công cụ của agent chính chạm trần quota dài hạn (ví dụ `image-generator` báo `HTTP 429 RESOURCE_EXHAUSTED`), được phép gọi `codex-worker` để tận dụng các công cụ built-in sẵn có của Codex trên máy (như `image_gen` + `view_image` trong `~/.codex/skills/.system/imagegen/SKILL.md`, không cần `OPENAI_API_KEY`). Không tự gọi worker cho các yêu cầu code thông thường mà agent chính đang xử lý bình thường.
 
-## Cách gọi
+## 1. Kiểm tra sẵn sàng (`--check`, 0 treo stdin)
 
-Chạy [run_worker.py](scripts/run_worker.py) bằng Python 3.11+ với Codex CLI đã đăng nhập trên máy.
+Chạy [run_worker.py](scripts/run_worker.py) bằng Python 3.11+ với cờ `--check` (hoặc bỏ `--run`) để xác minh ngay binary `codex.exe`, `model`, `effort` và năng lực `builtin_imagegen` mà **không bao giờ bị treo chờ `stdin`**:
 
-- Trên Windows, helper tự tìm `codex.exe` theo thứ tự: `CODEX_CLI_PATH` (nếu đặt), `PATH`, ứng dụng Codex Desktop (`OpenAI.Codex` đúng publisher và kiến trúc CPU), extension ChatGPT/Codex trong VS Code, rồi mới tới bản npm.
-- Mặc định chạy `codex --ask-for-approval never exec --sandbox workspace-write --skip-git-repo-check --json -` tại thư mục hiện tại (hoặc `--cwd <đường-dẫn>`), không giới hạn timeout, giữ nguyên cấu hình, công cụ, web search và MCP đã cài cho Codex.
-- Nhận đầu vào UTF-8 qua stdin: có thể là văn bản prompt thuần hoặc JSON `{"task": "...", "input": ...}`.
-- Thêm `--run` để thực thi; bỏ `--run` để kiểm tra cấu hình/model tại máy (`status: "ready"`).
-- Dùng `--model <tên-model>` nếu muốn chỉ định model cụ thể; nếu không, dùng model mặc định trong `~/.codex/config.toml`.
-- Dùng `--effort <mức>` (ví dụ `low`, `medium`, `high`, `xhigh`) để kiểm soát mức thinking cho từng lượt (truyền `-c model_reasoning_effort="..."`); nếu bỏ trống, dùng mức mặc định trong `~/.codex/config.toml`.
-- Dùng `--sandbox read-only|workspace-write|danger-full-access` nếu cần đổi mức sandbox.
+```powershell
+python -B "engineering/custom/codex-worker/scripts/run_worker.py" --cwd "projects/<project>" --check
+```
 
-Ví dụ PowerShell từ gốc AGIS (hoặc truyền `--cwd` tới thư mục project):
+- Trên Windows, helper tự dò `codex.exe` theo thứ tự: `CODEX_CLI_PATH`, `PATH`, ứng dụng Codex Desktop (`OpenAI.Codex` đúng publisher & kiến trúc CPU), extension ChatGPT/Codex trong VS Code, rồi tới bản npm.
+- Kết quả trả về JSON `{"status": "ready", "cli": "...", "model": "...", "effort": "...", "capabilities": {"builtin_imagegen": true}}`.
+
+## 2. Giao việc thực thi (`--run` + `--prompt-file` ưu tiên)
+
+Mặc định chạy `codex --ask-for-approval never exec --sandbox workspace-write --skip-git-repo-check --json -` tại `--cwd <đường-dẫn>`, giữ nguyên toàn bộ cấu hình, plugin, skill và MCP của Codex.
+
+- **Ưu tiên truyền prompt dài / tiếng Việt qua `--prompt-file <utf8.txt>`** (hoặc `--prompt "<chuỗi ngắn>"`) để tránh hoàn toàn lỗi treo `stdin` và lỗi vỡ dấu ngoặc/encoding trong PowerShell 5.1. Vẫn hỗ trợ pipe qua `stdin` cho tương thích ngược.
+- Các cờ điều khiển:
+  - `--model <tên-model>`: ghi đè model (mặc định đọc từ `~/.codex/config.toml`).
+  - `--effort <low|medium|high|xhigh>`: ghi đè mức suy luận cho lượt gọi.
+  - `--sandbox <read-only|workspace-write|danger-full-access>`: mặc định `workspace-write`. **Lưu ý:** nếu tác vụ yêu cầu Codex đọc/chép file từ ngoài `--cwd` (ví dụ chép ảnh vừa sinh từ `$CODEX_HOME/generated_images/...` sang thư mục workspace), truyền `--sandbox danger-full-access`.
+
+### Mẫu PowerShell chuẩn cho tác vụ code / phân tích
 
 ```powershell
 $worker = (Resolve-Path -LiteralPath 'engineering/custom/codex-worker/scripts/run_worker.py').Path
-$prompt = 'Kiểm tra và xử lý yêu cầu trong workspace này.'
-$priorIn = $OutputEncoding
-$priorOut = [Console]::OutputEncoding
+$pfile = Join-Path $env:TEMP "codex-task-$([guid]::NewGuid().ToString('N')).txt"
+[IO.File]::WriteAllText($pfile, "Kiểm tra và xử lý yêu cầu trong workspace này.", [Text.UTF8Encoding]::new($false))
 try {
-  $OutputEncoding = [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
-  $reply = $prompt | python -B $worker --cwd 'projects/<project>' --run
-  if ($LASTEXITCODE -ne 0) { throw 'Worker failed' }
-  $result = $reply | ConvertFrom-Json -ErrorAction Stop
-  $result.result
+  $raw = python -B $worker --cwd 'projects/<project>' --prompt-file $pfile --effort medium --run
+  if ($LASTEXITCODE -ne 0) { throw "Codex worker failed" }
+  ($raw | ConvertFrom-Json -ErrorAction Stop).result
 } finally {
-  $OutputEncoding = $priorIn
-  [Console]::OutputEncoding = $priorOut
+  Remove-Item -LiteralPath $pfile -Force -ErrorAction SilentlyContinue
 }
 ```
 
-## Kiểm tra kết quả
+## 3. Quy trình giao Codex sinh / sửa ảnh (`builtin_imagegen`)
 
-Agent chính kiểm tra lại kết quả trả về (`result`), diff hoặc test trong repo đích trước khi báo hoàn tất cho người dùng.
+Khi `capabilities.builtin_imagegen == true` (skill `~/.codex/skills/.system/imagegen/SKILL.md`), Codex có sẵn công cụ **`image_gen`** và **`view_image`** (hoạt động trực tiếp bằng phiên đăng nhập Codex, **không cần `OPENAI_API_KEY`**):
 
-Khi sửa helper, chạy kiểm thử ngoại tuyến từ gốc AGIS bằng `python -B engineering/custom/codex-worker/scripts/test_worker.py`.
+1. Truyền `--sandbox danger-full-access` để Codex đọc được các ảnh tham chiếu và chép được file ảnh kết quả từ `$CODEX_HOME/generated_images/...` về đúng thư mục dự án.
+2. Trong nội dung `--prompt-file`, chỉ dẫn rõ cho Codex:
+   - Dùng built-in `view_image` nạp các file ảnh tham chiếu / Settei cục bộ vào ngữ cảnh hội thoại trước.
+   - Dùng built-in `image_gen` (chế độ mặc định, **không** gọi CLI fallback `scripts/image_gen.py` vốn đòi `OPENAI_API_KEY`) để sinh từng ảnh theo đúng mô tả và tỷ lệ.
+   - Sao chép file ảnh cuối cùng từ `$CODEX_HOME/generated_images/...` sang đúng đường dẫn tuyệt đối yêu cầu trong project và trả lại danh sách đường dẫn đã lưu.
+3. Chia đợt vừa phải (ví dụ 2–4 ảnh mỗi lượt `--run`) để tránh quá tải ngữ cảnh và kiểm soát chất lượng sớm.
+
+## 4. Kiểm chứng kết quả
+
+- **Agent chính bắt buộc kiểm tra lại kết quả thực tế** sau khi `codex-worker` hoàn tất: đọc diff/chạy test với tác vụ code, hoặc tự mở xem trực tiếp bằng Vision của agent chính đối với mọi file ảnh do Codex sinh ra trước khi đưa vào pipeline tiếp theo.
+- Khi sửa helper này, chạy kiểm thử ngoại tuyến từ gốc AGIS bằng:
+  `python -B engineering/custom/codex-worker/scripts/test_worker.py`

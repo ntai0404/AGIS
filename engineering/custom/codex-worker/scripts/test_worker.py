@@ -48,13 +48,47 @@ class WorkerTests(unittest.TestCase):
             ((), "gpt-local", "medium"),
             (("--model", MODEL, "--effort", "high"), MODEL, "high"),
         ]:
-            p = self.cli(*args)
-            self.assertEqual(p.returncode, 0, p.stderr)
-            out = json.loads(p.stdout)
+            with patch.object(worker, "find_cli", return_value="codex.exe"):
+                with tempfile.TemporaryDirectory() as home:
+                    Path(home, "config.toml").write_text('model="gpt-local"\nmodel_reasoning_effort="medium"\n', encoding="utf-8")
+                    skill_md = Path(home, "skills", ".system", "imagegen", "SKILL.md")
+                    skill_md.parent.mkdir(parents=True, exist_ok=True)
+                    skill_md.write_text("# imagegen\n", encoding="utf-8")
+                    with patch.dict(os.environ, {"CODEX_HOME": home}, clear=False), \
+                         patch.object(sys, "argv", ["run_worker.py", "--check", "--cwd", home, *args]):
+                        from io import BytesIO
+                        buf = BytesIO()
+                        fake_out = type("Out", (), {"buffer": buf})()
+                        with patch.object(sys, "stdout", fake_out):
+                            worker.main()
+                        out = json.loads(buf.getvalue())
             self.assertEqual(out["status"], "ready")
+            self.assertEqual(out["cli"], "codex.exe")
             self.assertEqual(out["model"], expected_model)
             self.assertEqual(out["effort"], expected_effort)
             self.assertEqual(out["sandbox"], "workspace-write")
+            self.assertTrue(out["capabilities"]["builtin_imagegen"])
+
+    def test_prompt_and_prompt_file_flags_work_without_stdin(self):
+        with tempfile.TemporaryDirectory() as tmp, \
+             patch.object(worker, "find_cli", return_value="codex.exe"), \
+             patch.object(worker, "invoke", return_value="done-from-file") as inv:
+            pfile = Path(tmp, "task.txt")
+            pfile.write_text("Vẽ keyframe F48 chuẩn Settei", encoding="utf-8")
+            from io import BytesIO
+            for extra in [("--prompt", "Vẽ keyframe F48 chuẩn Settei"), ("--prompt-file", str(pfile))]:
+                buf = BytesIO()
+                fake_out = type("Out", (), {"buffer": buf})()
+                with patch.object(sys, "argv", ["run_worker.py", "--cwd", tmp, *extra, "--run"]), \
+                     patch.object(sys, "stdout", fake_out):
+                    worker.main()
+                out = json.loads(buf.getvalue())
+                self.assertEqual(out["status"], "completed")
+                self.assertEqual(out["result"], "done-from-file")
+            self.assertEqual(inv.call_count, 2)
+            with patch.object(sys, "argv", ["run_worker.py", "--cwd", tmp, "--prompt", "a", "--prompt-file", str(pfile)]):
+                with self.assertRaisesRegex(worker.WorkerError, "at most one"):
+                    worker.main()
 
     def test_missing_cli_and_shortened_run_flag_fail(self):
         for args, reason in [(("--run",), b"CODEX_CLI_PATH"), (("--ru",), b"unrecognized")]:

@@ -2,7 +2,7 @@
 
 Khi người dùng yêu cầu giao việc hoặc review spec bằng Kiro, dùng [kiro-spec](engineering/custom/kiro-spec/SKILL.md) từ đúng workspace project. Codex kiểm chứng kết quả trước khi áp dụng.
 
-Khi người dùng yêu cầu rõ giao một việc cho GPT qua Codex hoặc gọi `$codex-worker`, dùng [codex-worker](engineering/custom/codex-worker/SKILL.md) tại đúng workspace. Agent chính kiểm tra lại kết quả sau khi hoàn tất. Không tự gọi worker cho yêu cầu thông thường.
+Khi người dùng yêu cầu rõ giao một việc cho GPT qua Codex, gọi `$codex-worker`, hoặc khi công cụ đa phương tiện của agent chính chạm giới hạn quota (ví dụ `image-generator` báo HTTP 429 cần chuyển sang built-in `image_gen` của Codex), dùng [codex-worker](engineering/custom/codex-worker/SKILL.md) tại đúng workspace (`--check` để dò nhanh, `--prompt-file` + `--run` để chạy không treo stdin). Agent chính bắt buộc kiểm tra lại kết quả (code/test hoặc Vision trên ảnh) sau khi hoàn tất. Không tự gọi worker cho các yêu cầu thông thường mà agent chính xử lý trực tiếp được.
 
 Khi cần chạy tác vụ GPU/CPU từ xa trên Google Colab qua `google-colab-cli` (kể cả chạy song song hoặc xoay nhiều tài khoản Acc 1..N), dùng [colab-gpu](engineering/custom/colab-gpu/SKILL.md). Luôn tắt phiên bằng `colab stop` khi xong.
 
