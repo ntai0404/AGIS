@@ -31,12 +31,12 @@ Khi người dùng yêu cầu setup hoặc sync project, lấy nguồn từ link
 
 | Quy tắc | Kiểm tra khi onboarding hoặc xác minh lại bản sao workspace |
 |---|---|
-| Khi onboarding, ghi nhận repo nguồn và đích chia sẻ theo từng tài liệu người dùng chỉ định. Khi sync hoặc check-in commit, dùng lại đích đó. Chưa xác lập đích thì giữ local. | Dùng `--bind`, `--prepare` và `--unshare` theo [quy trình chia sẻ management](README.md#phạm-vi-git-của-agis). Khi repo nguồn chuyển sang Private, chạy `--unshare <project>` để gỡ khỏi AGIS Public (giữ bản local). Kiểm lại visibility đích, nội dung được duyệt, remote và nhánh trước khi công bố. |
+| AGIS chia sẻ skill, mẫu và công cụ kiểm tra SPEC. Mỗi người giữ `projects/<project>/` và toàn bộ `management/` trên máy riêng. Khi onboarding vẫn phải lập SPEC local. | Chạy `python -B engineering/custom/check_git_boundary.py` để kiểm tra index AGIS. Trong hai thư mục này chỉ `projects/.gitkeep` rỗng được theo dõi. Chỉ dùng `--bind` và `--prepare` khi người dùng chọn repo đích bên ngoài AGIS theo [Phạm vi Git của AGIS](README.md#phạm-vi-git-của-agis). |
 | Project trong AGIS là bản sao vật lý có Git, dữ liệu, cấu hình và context native độc lập với workspace nguồn. | Dùng `check_onboarding.py --copy <project> <nguồn>` để tiếp nhận, `check_onboarding.py <project>` để xác minh bản sao, và `check_onboarding.py <project> <nguồn>` để đối chiếu. Kiểm riêng các phụ thuộc runtime và credential của bản AGIS. |
 
 Khi onboarding, **mặc định ưu tiên workspace đang dùng trên thiết bị** nếu source khác bản clone từ Git, kể cả khi clone có commit mới hơn. Đối chiếu remote, HEAD, diff staged/unstaged, file untracked và tài sản local trước khi chọn. Dùng bản Git làm mốc so sánh. Giữ nguyên code, cấu hình và dữ liệu tại nơi đang dùng. Xem [hai workflow onboarding và check-in](README.md#workflow-onboarding-và-check-in).
 
-Repo AGIS sở hữu quy trình dùng chung trong `engineering/` và tài sản quản lý từng project trong `management/<project>/`. Khi onboarding, check-in, khảo sát hoặc mô tả sản phẩm, đọc source và hướng dẫn tại workspace sản phẩm đã chọn. Lưu đặc tả tại `management/<project>/SPEC.md`. Trả báo cáo trong chat; chỉ lưu báo cáo khi người dùng yêu cầu, vào cùng thư mục quản lý. Repo sản phẩm giữ source, cấu hình và dữ liệu vận hành riêng.
+Khi onboarding, check-in, khảo sát hoặc mô tả sản phẩm, đọc source và hướng dẫn tại workspace sản phẩm đã chọn. Lưu đặc tả tại `management/<project>/SPEC.md` và kiểm tra bằng `python -B engineering/custom/project-spec/check_spec_structure.py management/<project>/SPEC.md`. Trả báo cáo trong chat. Chỉ lưu báo cáo khi người dùng yêu cầu, vào cùng thư mục quản lý. Repo sản phẩm giữ source, cấu hình và dữ liệu vận hành riêng.
 
 Chọn cách kiểm chứng hành vi trước khi sửa, ghi nhận mốc ban đầu và chạy lại cùng phép kiểm sau khi sửa. Dùng công cụ của codebase trước. Với lỗi lặp lại, ưu tiên test, kiểu dữ liệu hoặc kiểm tra tự động ở nơi phát sinh lỗi.
 

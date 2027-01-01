@@ -81,20 +81,48 @@ Khi đồng bộ, lấy commit mới của `main` từ repo nguồn và thay to�
 
 ## Phạm vi Git của AGIS
 
-Bản quản lý gốc nằm ở `management/<project>/` trên máy. Khi onboarding, xác định **repo nguồn** để truy vết sản phẩm và **repo đích** do người dùng chọn để chia sẻ tài liệu. Giữ tài liệu local khi chưa có đích. Với URL đích, dùng checkout khớp URL hoặc clone vào vị trí trống, chọn đúng nhánh nhận tài liệu rồi chạy từ gốc AGIS:
+**AGIS chia sẻ quy trình, skill, mẫu và công cụ kiểm tra SPEC. Mỗi người giữ dữ liệu và đặc tả của mình trên máy.** Khi tiếp nhận project, agent vẫn đọc source, lập `management/<project>/SPEC.md` theo [quy trình onboarding](#workflow-onboarding-và-check-in) và kiểm tra cấu trúc. Khi check-in commit, agent cập nhật các mục bị ảnh hưởng. Lệnh `check_onboarding.py --copy` chỉ phụ trách sao chép và kiểm tra workspace.
+
+- Git của AGIS bỏ qua `management/` (gồm SPEC, báo cáo và `CURRENT.md`) và các workspace trong `projects/`. Chỉ `projects/.gitkeep` rỗng được phép vào index trong hai thư mục này. Mỗi repo sản phẩm vẫn có lịch sử và remote riêng.
+- Sau khi clone, bật kiểm tra trước commit bằng `git config --local core.hooksPath .githooks`. Nếu đã có hook riêng, gọi `python -B engineering/custom/check_git_boundary.py` trong hook đó. Hook và CI kiểm tra toàn bộ index theo `.gitignore` đã stage, kể cả file được thêm bằng `git add -f`. Phép kiểm này chạy offline.
+- Mỗi ngoại lệ trong `.gitignore` phải bắt đầu bằng `!/` và có tên đầu tiên cố định. Giữ dữ liệu riêng ngoài tài liệu dùng chung và dữ liệu mẫu trong test.
+
+### Sao chép tài liệu sang repo khác
+
+Chỉ thiết lập đích khi người dùng yêu cầu sao chép một tài liệu Markdown sang repo sản phẩm hoặc repo của nhóm bên ngoài AGIS. Chạy từ thư mục gốc AGIS.
 
 ```text
-python -B engineering/custom/check_git_boundary.py --bind <project> <source-remote> --to <agis|source|đường-dẫn-checkout-đích>
+python -B engineering/custom/check_git_boundary.py --bind <project> <source-remote> --to <source|đường-dẫn-checkout-ngoài>
 python -B engineering/custom/check_git_boundary.py --prepare <project>
-python -B engineering/custom/check_git_boundary.py --unshare <project>
 ```
 
-- `--to agis` chọn repo AGIS; `--to source` chọn workspace sản phẩm và remote nguồn; đường dẫn chọn một repo khác. Dùng `--target-remote <tên>` nếu remote đích khác mặc định (`origin` cho AGIS hoặc repo khác). Với workspace nguồn ngoài AGIS, thêm `--source <đường-dẫn>` vào lệnh bind.
-- Mặc định áp dụng cho `SPEC.md`. Để chia sẻ tài liệu Markdown khác, dùng `--asset <tên-file.md>` cho cả hai lệnh. Chọn đích public cần thêm `--public` khi bind và rà **nội dung cụ thể được phép công khai**, kể cả tên project và link trong tài liệu. Với nguồn private, định danh remote nguồn nằm trong cấu hình Git local. Đối với đích private, checker xác minh đúng repo và visibility bằng `gh` (GitHub.com), `glab` (GitLab.com) hoặc `BITBUCKET_ACCESS_TOKEN` (Bitbucket.org). Nếu thiếu quyền xác minh thì giữ local.
-- **Sync và check-in commit:** cập nhật bản gốc, kiểm cấu trúc SPEC rồi chạy lại `--prepare` cho tài liệu đã chọn. Lệnh dùng cấu hình đã lưu trong `.git/config`, đối chiếu lại nguồn, repo/remote đích, URL push, nhánh và visibility. Với repo ngoài, lệnh chuẩn bị đúng file `management/<project>/<tên-file>` trong checkout đích. Nếu file đích có chỉnh sửa độc lập, đối chiếu hai bản trước khi tiếp tục. Với AGIS, lệnh mở tracking cho file đã duyệt. Các khai báo chia sẻ Markdown của repo nguồn public đã thiết lập trước đây tiếp tục dùng được.
-- **Đưa lên remote:** chỉ thực hiện khi có yêu cầu công bố. Rà diff và các commit sẽ được push, stage đúng tài liệu (và khai báo chia sẻ nếu đích là AGIS), commit trong repo đích rồi push đúng remote và nhánh đã xác minh. Kiểm lại đường dẫn và commit trên remote. Bind và prepare tự chúng không commit hay push.
-- Trên máy mới, xác lập lại binding local cho các đích riêng. Khi chuyển repo nguồn sang Private hoặc ngừng công bố tài liệu qua AGIS Public, chạy `python -B engineering/custom/check_git_boundary.py --unshare <project>` (thêm `--asset <tên-file.md>` nếu không phải `SPEC.md`): lệnh tự gỡ khai báo trong `.gitignore`, chạy `git rm --cached` (giữ nguyên file gốc trên máy) và xóa route cũ trong `.git/config`, sẵn sàng stage `.gitignore` để commit hoặc `--bind` sang đích private mới. Bản đã công bố trong lịch sử cũ tại đích cũ chỉ xử lý riêng nếu người dùng yêu cầu thu hồi.
+- `--to source` chọn repo sản phẩm và remote nguồn. Có thể chỉ định đường dẫn đến một checkout khác và dùng `--target-remote <tên>` để chọn remote. Công cụ đối chiếu URL fetch và push của đích với các remote AGIS và từ chối đích trùng.
+- Mặc định tài liệu là `SPEC.md`. Dùng `--asset <tên-file.md>` cho tài liệu khác và `--source <đường-dẫn>` khi nguồn nằm ngoài AGIS. Lệnh `--bind` lưu lựa chọn trong `.git/config` trên máy. Lệnh `--prepare` kiểm lại repo, nhánh, quyền truy cập và xung đột trước khi sao chép. Cả hai lệnh đều không tự commit hay push.
+- Công cụ xác minh repo private bằng `gh` (GitHub.com), `glab` (GitLab.com) hoặc `BITBUCKET_ACCESS_TOKEN` (Bitbucket.org). Đích public ngoài AGIS cần thêm `--public` khi thiết lập.
 
-Mọi project đều giữ source, credential và dữ liệu vận hành ở workspace riêng. `management/CURRENT.md` là con trỏ phiên local. Khi cập nhật từ phiên bản từng track SPEC, sao lưu tài liệu local trước khi pull commit gỡ chúng khỏi index.
+### Giữ SPEC khi cập nhật từ bản AGIS cũ
 
-Sau khi clone, bật kiểm tra trước commit bằng `git config --local core.hooksPath .githooks`. Nếu repo đã dùng hook riêng, gọi `python -B engineering/custom/check_git_boundary.py` trong hook hiện có. Công cụ kiểm toàn bộ index, kể cả file đã force-add. CI chạy cùng phép kiểm. Trước khi commit, rà nội dung staged ở các đường dẫn dùng chung để tránh chép thông tin riêng vào tài liệu hoặc fixture.
+`git rm --cached` giữ file trên máy thực hiện lệnh. Trên máy khác, `git pull` có thể xóa bản SPEC từng được Git theo dõi. Việc ngừng theo dõi vẫn giữ các phiên bản đã commit trong lịch sử Git.
+
+**Trước khi pull** trên máy có SPEC cũ, chạy PowerShell từ gốc AGIS để sao lưu ra thư mục riêng trong hồ sơ người dùng. Kiểm tra bản sao tại đường dẫn được in ra trước khi cập nhật.
+
+```powershell
+$backup = Join-Path $HOME ("AGIS-management-" + [guid]::NewGuid().ToString("N"))
+Copy-Item -LiteralPath .\management -Destination $backup -Recurse -Force -ErrorAction Stop
+$backup
+```
+
+**Sau khi pull**, ưu tiên lấy file bị thiếu từ bản sao lưu để giữ cả thay đổi chưa commit. Nếu không có bản sao, thay `sample` bằng tên project bên dưới. Lệnh tìm commit đã gỡ file, lấy lại bản ở commit cha và chỉ ghi vào thư mục làm việc. Cách này giữ mã hóa tiếng Việt trên PowerShell 5.1 ngay cả khi pull nhiều commit.
+
+```powershell
+$spec = 'management/sample/SPEC.md'
+if (-not (Test-Path -LiteralPath $spec)) {
+    git check-ignore -q -- $spec
+    if ($LASTEXITCODE -ne 0) { throw "Git chưa bỏ qua $spec" }
+    $removed = git log -1 --format=%H --diff-filter=D -- $spec
+    if ($LASTEXITCODE -ne 0 -or -not $removed) { throw "Không tìm thấy lần gỡ $spec trong lịch sử local" }
+    git restore --source="$($removed)^" --worktree -- $spec
+    if ($LASTEXITCODE -ne 0) { throw "Không thể khôi phục $spec" }
+}
+python -B engineering/custom/project-spec/check_spec_structure.py $spec
+```

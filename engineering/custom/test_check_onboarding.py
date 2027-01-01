@@ -13,16 +13,8 @@ from check_onboarding import copy_workspace, fingerprint, verify, verify_baselin
 
 
 def install_base_ignore(directory: Path) -> None:
-    # Exercise the production rules with only the synthetic source bindings in this test.
     path = Path(__file__).resolve().parents[2] / ".gitignore"
-    lines = iter(path.read_bytes().splitlines(keepends=True))
-    with (directory / ".gitignore").open("wb") as stream:
-        for line in lines:
-            if line.startswith((b"# public-management ", b"# shared-management-file ")):
-                next(lines)
-                next(lines)
-            else:
-                stream.write(line)
+    (directory / ".gitignore").write_bytes(path.read_bytes())
 
 
 def directory_link(link: Path, target: Path) -> None:
@@ -38,7 +30,7 @@ def directory_link(link: Path, target: Path) -> None:
         link.symlink_to(target, target_is_directory=True)
 
 
-class PublicManagementTest(unittest.TestCase):
+class PrivateBoundaryTest(unittest.TestCase):
     source_url = "https://github.com/example/public-product"
     document = "management/sample/SPEC.md"
 
@@ -53,101 +45,136 @@ class PublicManagementTest(unittest.TestCase):
         self.git("init", "-q", "projects/sample")
         self.git("-C", "projects/sample", "remote", "add", "source", self.source_url + ".git")
         Path(self.document).parent.mkdir(parents=True)
-        Path(self.document).write_text("Shared feature description.\n", encoding="utf-8")
+        Path(self.document).write_text("Private project specification.\n", encoding="utf-8")
 
     def git(self, *args):
         return subprocess.check_output(["git", *args])
 
-    def share(self):
-        return check_git_boundary.main(["--share", "sample", "source"])
+    def test_all_management_and_project_files_stay_strictly_local_to_agis(self):
+        self.git("add", ".")
+        self.assertEqual(self.git("ls-files", "--", "management", "projects"), b"")
+        self.assertEqual(check_git_boundary.main([]), 0)
 
-    def test_public_documents_follow_the_verified_repo_with_or_without_checkout(self):
-        with patch.object(check_git_boundary, "is_public", side_effect=lambda url: url == self.source_url):
-            self.assertEqual(self.share(), 0)
-            rules = Path(".gitignore").read_bytes()
-            self.assertEqual(self.share(), 0)
-            self.assertEqual(rules, Path(".gitignore").read_bytes())
-            self.git("add", ".")
-            self.assertEqual(self.git("ls-files", "--", "management").splitlines(),
-                             [self.document.encode()])
-            self.assertEqual(check_git_boundary.main([]), 0)
+        for name in (self.document, "management/CURRENT.md", "management/sample/records/vault.db",
+                     "projects/other/README.md"):
+            with self.subTest(name=name):
+                path = Path(name)
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(b"private fixture")
+                self.git("add", "-f", "--", name)
+                self.assertEqual(check_git_boundary.main([]), 1)
+                self.git("rm", "-q", "--cached", "--", name)
+        self.assertEqual(check_git_boundary.main([]), 0)
 
-            for name in ("management/sample/records/vault.db", "management/other/SPEC.md"):
-                with self.subTest(name=name):
-                    path = Path(name)
-                    path.parent.mkdir(parents=True, exist_ok=True)
-                    path.write_bytes(b"private fixture")
-                    self.git("add", "-f", "--", name)
-                    self.assertEqual(check_git_boundary.main([]), 1)
-                    self.git("rm", "-q", "--cached", "--", name)
+    def test_local_spec_survives_untracking_and_restores_outside_the_index(self):
+        # Two users update at different times. A pull can include later commits.
+        spec_tools = Path(__file__).resolve().parent / "project-spec"
+        example = (spec_tools / "SPEC.template.md").read_text(encoding="utf-8")
+        spec = Path(self.document)
+        spec.write_text(example.replace("<ID ổn định>", "DEMO-01"), encoding="utf-8")
+        original = spec.read_bytes()
+        commit = ("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+                  "-c", "commit.gpgsign=false", "commit", "-q")
+        self.git("add", "-f", "--", self.document)
+        self.git(*commit, "-m", "Previously shared spec")
+        self.git("clone", "-q", "--no-hardlinks", ".", "second")
+        other = Path("second") / self.document
+        before_pull = other.read_bytes()
 
-            self.git("-C", "projects/sample", "remote", "set-url", "source",
-                     "https://github.com/example/another-product.git")
-            self.assertEqual(check_git_boundary.main([]), 1)
-            Path("projects/sample").rename("detached-product")
-            self.assertEqual(check_git_boundary.main([]), 0)
-        with patch.object(check_git_boundary, "is_public", return_value=False):
-            self.assertEqual(check_git_boundary.main([]), 1)
+        self.git("rm", "-q", "--cached", "--", self.document)
+        self.assertEqual(check_git_boundary.main([]), 0)
+        self.git(*commit, "-m", "Keep specs local")
+        self.git(*commit, "--allow-empty", "-m", "Later work")
+        self.assertEqual(spec.read_bytes(), original)
+        self.git("-C", "second", "pull", "--ff-only", "-q")
+        self.assertFalse(other.parent.exists())
+        self.git("-C", "second", "check-ignore", "-q", "--", self.document)
+        removed = self.git("-C", "second", "log", "-1", "--format=%H", "--diff-filter=D",
+                           "--", self.document).decode().strip()
+        self.assertTrue(removed)
+        self.git("-C", "second", "restore", f"--source={removed}^", "--worktree", "--", self.document)
+        self.assertEqual(other.read_bytes(), before_pull)
+        subprocess.run([sys.executable, "-B", spec_tools / "check_spec_structure.py", other], check=True)
+        self.assertEqual(self.git("-C", "second", "ls-files", "--", "management"), b"")
+        self.assertEqual(self.git("-C", "second", "status", "--porcelain"), b"")
 
-    def test_unverified_source_leaves_rules_and_private_files_local(self):
+    def test_rejects_any_management_allowlist_rule_in_staged_gitignore(self):
         original = Path(".gitignore").read_bytes()
-        with patch.object(check_git_boundary, "is_public", return_value=False):
-            self.assertEqual(self.share(), 1)
-            self.assertEqual(Path(".gitignore").read_bytes(), original)
-            self.git("add", ".")
-            self.assertEqual(self.git("ls-files", "--", "management", "projects"), b"")
-            self.assertTrue(Path(self.document).is_file())
+        for bad_rule in (
+            b"\n# public-management sample https://github.com/example/product\n!/management/sample/\n!/management/sample/*.md\n",
+            b"\n# shared-management-file sample SPEC.md\n!/management/sample/\n!/management/sample/SPEC.md\n",
+            b"\n!/management/sample/SPEC.md\n",
+            b"\n!management/**\n",
+            b"\n!/Management/**\n",
+            b"\n!/manage[m]ent/**\n",
+            b"\n!/manage\\ment/**\n",
+            b"\n!CURRENT.md\n",
+            b"\n!sample/\n!SPEC.md\n",
+            b"\n!/projects/other/\n",
+            b"\n!/projects/sample/**\n",
+            b"\n!*.md\n",
+        ):
+            with self.subTest(bad_rule=bad_rule):
+                Path(".gitignore").write_bytes(original + bad_rule)
+                self.git("add", ".gitignore")
+                self.assertEqual(check_git_boundary.main([]), 1)
+        Path(".gitignore").write_bytes(original)
+        self.git("add", ".gitignore")
+        self.assertEqual(check_git_boundary.main([]), 0)
 
-    def test_unstaged_public_declaration_cannot_authorize_a_staged_document(self):
-        with patch.object(check_git_boundary, "is_public", return_value=True):
-            self.assertEqual(self.share(), 0)
-            self.git("add", "--", self.document)
-            self.assertEqual(check_git_boundary.main([]), 1)
-            self.git("add", ".gitignore")
-            self.assertEqual(check_git_boundary.main([]), 0)
+    def test_check_index_uses_only_staged_gitignore_not_working_tree(self):
+        extra = Path("extra.txt")
+        extra.write_text("unlisted file\n", encoding="utf-8")
+        self.git("add", "-f", "extra.txt")
+        self.assertEqual(check_git_boundary.main([]), 1)
+        # Modifying working-tree .gitignore without staging it must NOT turn FAIL into PASS.
+        original = Path(".gitignore").read_bytes()
+        Path(".gitignore").write_bytes(original + b"\n!/extra.txt\n")
+        self.assertEqual(check_git_boundary.main([]), 1)
+        # Staging the allowlist rule makes it pass.
+        self.git("add", ".gitignore")
+        self.assertEqual(check_git_boundary.main([]), 0)
 
-    def test_external_operating_workspace_with_ssh_remote(self):
-        source = Path("detached-product").resolve()
-        Path("projects/sample").rename(source)
-        self.git("-C", str(source), "remote", "set-url", "source",
-                 "git@github.com:example/public-product.git")
-        with patch.object(check_git_boundary, "is_public", side_effect=lambda url: url == self.source_url):
-            self.assertEqual(check_git_boundary.main([
-                "--share", "sample", "source", "--source", str(source)]), 0)
-            self.git("add", "--", ".gitignore", self.document)
-            self.assertEqual(check_git_boundary.main([]), 0)
-
-    def test_unshare_revokes_public_agis_asset_and_keeps_local_file(self):
-        self.git("remote", "add", "origin", "https://github.com/example/workspace")
+    def test_bind_rejects_agis_as_destination_including_push_url(self):
+        self.git("remote", "add", "origin", "https://github.com/example/workspace-fetch")
+        clone_with_push = Path("agis-mirror").resolve()
+        self.git("init", "-q", str(clone_with_push))
+        self.git("-C", str(clone_with_push), "remote", "add", "origin", "https://github.com/example/workspace-push")
         main = check_git_boundary.main
-        with patch.object(check_git_boundary, "is_public",
-                          side_effect=lambda url: url == "https://github.com/example/workspace"):
-            self.assertEqual(main(["--bind", "sample", "source", "--to", "agis", "--public"]), 0)
-            self.assertEqual(main(["--prepare", "sample"]), 0)
-            self.git("add", "--", ".gitignore", self.document)
-            self.assertEqual(main([]), 0)
-            self.assertEqual(main(["--unshare", "sample"]), 0)
-            self.git("add", "--", ".gitignore")
-            self.assertEqual(main([]), 0)
-            self.assertEqual(self.git("ls-files", "--", "management"), b"")
-            self.assertEqual(Path(self.document).read_text(encoding="utf-8"), "Shared feature description.\n")
-            self.assertIsNone(check_git_boundary.saved_route("sample", "SPEC.md"))
-        # Legacy --share declaration is also cleanly revoked by --unshare.
-        with patch.object(check_git_boundary, "is_public", side_effect=lambda url: url == self.source_url):
-            self.assertEqual(self.share(), 0)
-            self.git("add", "--", ".gitignore", self.document)
-            self.assertEqual(main([]), 0)
-        self.assertEqual(main(["--unshare", "sample"]), 0)
-        self.git("add", "--", ".gitignore")
-        self.assertEqual(main([]), 0)
-        self.assertEqual(self.git("ls-files", "--", "management"), b"")
-        self.assertTrue(Path(self.document).is_file())
+        with patch.object(check_git_boundary, "verify_destination") as provider:
+            self.assertEqual(main(["--bind", "sample", "source", "--to", "agis", "--public"]), 1)
+            self.assertEqual(main(["--bind", "sample", "source", "--to", str(Path.cwd()), "--public"]), 1)
+            for url in ("https://github.com/example/workspace-push",
+                        "https://fixture@github.com:443/example/workspace-push.git",
+                        "ssh://git@github.com:22/Example/Workspace-Push.git"):
+                with self.subTest(url=url):
+                    self.git("remote", "set-url", "--push", "origin", url)
+                    self.assertEqual(main(["--bind", "sample", "source", "--to", str(clone_with_push),
+                                           "--public"]), 1)
+            provider.assert_not_called()
+        self.assertIsNone(check_git_boundary.saved_route("sample", "SPEC.md"))
 
-        # After unshare, switching to a private external destination succeeds cleanly.
-        with patch.object(check_git_boundary, "verify_destination"):
-            self.assertEqual(main(["--bind", "sample", "source", "--to", "source"]), 0)
+    def test_prepare_rechecks_agis_remote_aliases_and_additional_urls(self):
+        main = check_git_boundary.main
+        args = ["--bind", "sample", "source", "--to", "source"]
+        with patch.object(check_git_boundary, "verify_destination") as provider:
+            self.assertEqual(main(args), 0)
+            provider.reset_mock()
+            self.git("remote", "add", "_mirror", "https://github.com/example/workspace")
+            self.git("remote", "set-url", "--push", "_mirror", "git@github.com:example/public-product.git")
+            self.assertEqual(main(["--prepare", "sample"]), 1)
+            self.assertEqual(main(args), 1)
+            self.git("remote", "remove", "_mirror")
+            self.git("remote", "add", "origin", "https://github.com/example/workspace")
+            self.git("-C", "projects/sample", "remote", "set-url", "--push", "source", self.source_url)
+            self.git("-C", "projects/sample", "remote", "set-url", "--add", "source",
+                     "git@github.com:example/workspace.git")
+            self.assertEqual(main(["--prepare", "sample"]), 1)
+            self.assertEqual(main(args), 1)
+            provider.assert_not_called()
+        self.assertFalse((Path("projects/sample") / self.document).exists())
 
-    def test_saved_destination_drives_later_updates(self):
+    def test_saved_external_destination_drives_later_updates_without_touching_agis(self):
         # Real repositories, remotes and branches. Only provider metadata is simulated.
         self.git("remote", "add", "origin", "https://github.com/example/workspace")
         product = Path("projects/sample").resolve()
@@ -177,24 +204,6 @@ class PublicManagementTest(unittest.TestCase):
                 self.git("-C", str(checkout), "remote", "set-url", "--push", remote, self.source_url + "-other")
                 self.assertEqual(main(["--prepare", "sample"]), 1)
         self.assertFalse((docs / "management/sample/OTHER.md").exists())
-
-    def test_private_source_explicit_public_agis_asset(self):
-        self.git("remote", "add", "origin", "https://github.com/example/workspace")
-        main = check_git_boundary.main
-        args = ["--bind", "sample", "source", "--to", "agis"]
-        with patch.object(check_git_boundary, "is_public",
-                          side_effect=lambda url: url == "https://github.com/example/workspace"):
-            self.assertEqual(main(args), 1)
-            self.assertEqual(main([*args, "--public"]), 0)
-            self.assertEqual(main(["--prepare", "sample"]), 0)
-            other = Path("management/sample/internal.md")
-            other.write_text("Local")
-            self.git("add", ".")
-            self.assertEqual(self.git("ls-files", "--", "management").splitlines(), [self.document.encode()])
-            self.assertNotIn(self.source_url.encode(), self.git("show", ":.gitignore"))
-            self.assertEqual(main([]), 0)
-            self.git("add", "-f", "--", str(other))
-            self.assertEqual(main([]), 1)
 
     def test_private_target_requires_positive_authenticated_identity_and_visibility(self):
         for name, visibility in (("example/docs", "private"), ("else/docs", "private"),

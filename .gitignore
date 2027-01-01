@@ -4,8 +4,6 @@
 !/.gitattributes
 !/AGENTS.md
 !/README.md
-# Management stays local unless approved for publication to this repository.
-!/management/
 !/engineering/
 !/engineering/custom/check_onboarding.py
 !/engineering/custom/test_check_onboarding.py
@@ -40,7 +38,11 @@
 !/engineering/custom/project-spec/SPEC.template.md
 !/engineering/custom/project-spec/check_spec_structure.py
 !/engineering/custom/.gitkeep
+
+# Each user keeps the product workspaces and their management documents locally.
+/management/
 !/projects/
+/projects/*
 !/projects/.gitkeep
 
 .env
@@ -49,7 +51,3 @@
 *.key
 *.p12
 *.pfx
-
-# public-management webex-agent https://github.com/ntai0404/webex-agent
-!/management/webex-agent/
-!/management/webex-agent/*.md
